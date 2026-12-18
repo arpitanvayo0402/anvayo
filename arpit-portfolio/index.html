@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Arpit Buch | Web Developer & Designer</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Arpit Buch, Web Developer, Front End Developer, React, Angular" name="keywords">
+    <meta content="Portfolio & Resume of Arpit Buch - Full Stack Web Developer based in Ahmedabad" name="description">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Spinner -->
+    <div id="spinner" class="show position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center">
+        <i class="bi bi-arrow-up-short"></i>
+    </a>
+
+    <div class="layout-container">
+
+            <!-- ===== SIDEBAR ===== -->
+            <div class="sidebar-col">
+                <div class="sidebar text-center">
+
+                    <!-- Profile Photo -->
+                    <div class="profile-photo-wrap">
+                        <div class="profile-photo-ring">
+                            <img src="img/arpit.png" alt="Arpit Buch" class="profile-photo">
+                        </div>
+                        <div class="status-badge"><span class="dot"></span> Available for work</div>
+                    </div>
+
+                    <!-- Name & Role -->
+                    <h1 class="sidebar-name mt-3 mb-1">Arpit Buch</h1>
+                    <div class="typed-wrap mb-3">
+                        <span class="typed-text-output"></span>
+                        <div class="typed-text d-none">Web Designer, Web Developer, Front-End Developer, React Developer, Angular Developer</div>
+                    </div>
+
+                    <!-- Quick Info -->
+                    <ul class="sidebar-info list-unstyled text-start mx-auto mb-3">
+                        <li><i class="fas fa-map-marker-alt"></i> Ahmedabad, India</li>
+                        <li><i class="fas fa-envelope"></i> arpitkansara606@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> +91 90545 37278</li>
+                        <li><i class="fas fa-graduation-cap"></i> Master's Degree</li>
+                    </ul>
+
+                    <!-- Social -->
+                    <!-- <div class="d-flex justify-content-center gap-2 mb-4">
+                        <a class="social-btn" href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a class="social-btn" href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="social-btn" href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a class="social-btn" href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div> -->
+
+                    <!-- Nav Links -->
+                    <nav class="sidebar-nav mb-4">
+                        <a href="#about"><i class="bi bi-person-lines-fill"></i> About</a>
+                        <a href="#skills"><i class="bi bi-bar-chart-fill"></i> Skills</a>
+                        <a href="#experience"><i class="bi bi-briefcase-fill"></i> Experience</a>
+                        <a href="#education"><i class="bi bi-mortarboard-fill"></i> Education</a>
+                        <a href="#services"><i class="bi bi-grid-fill"></i> Services</a>
+                        <a href="#portfolio"><i class="bi bi-images"></i> Portfolio</a>
+                    </nav>
+
+                    <!-- Download CV -->
+                    <div class="mt-auto px-3 pb-4">
+                        <a href="main.pdf" download class="btn btn-primary w-100 py-2 fw-semibold">
+                            <i class="fas fa-download me-2"></i>Download CV
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== MAIN CONTENT ===== -->
+            <div class="main-col">
+                <div class="main-content">
+
+                    <!-- ABOUT -->
+                    <section id="about" class="section wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="section-header">
+                            <span class="section-tag">Who I Am</span>
+                            <h2 class="section-title">About Me</h2>
+                        </div>
+                        <p class="section-lead">
+                            I'm a passionate <strong>Full-Stack Web Developer</strong> with 3+ years of hands-on experience building modern, responsive, and high-performance web applications. I specialise in React.js, Angular, and PHP-based solutions, crafting pixel-perfect UIs backed by clean, scalable code.
+                        </p>
+
+                        <div class="row g-3 about-info mb-5">
+                            <div class="col-sm-6">
+                                <div class="info-item">
+                                    <span class="info-label"><i class="fas fa-user"></i> Name</span>
+                                    <span class="info-value">Arpit Buch</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="info-item">
+                                    <span class="info-label"><i class="fas fa-birthday-cake"></i> Birthday</span>
+                                    <span class="info-value">31 May 2000</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="info-item">
+                                    <span class="info-label"><i class="fas fa-graduation-cap"></i> Degree</span>
+                                    <span class="info-value">Master's</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="info-item">
+                                    <span class="info-label"><i class="fas fa-map-marker-alt"></i> Location</span>
+                                    <span class="info-value">Ahmedabad, India</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="info-item">
+                                    <span class="info-label"><i class="fas fa-envelope"></i> Email</span>
+                                    <span class="info-value">arpitkansara606@gmail.com</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="info-item">
+                                    <span class="info-label"><i class="fas fa-briefcase"></i> Freelance</span>
+                                    <span class="info-value"><span class="badge-available">Available</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="row g-4 stats-row">
+                            <div class="col-6 col-md-4">
+                                <div class="stat-card">
+                                    <div class="stat-number text-primary" data-toggle="counter-up">3</div>
+                                    <div class="stat-label">Years Experience</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <div class="stat-card">
+                                    <div class="stat-number text-primary" data-toggle="counter-up">30</div>
+                                    <div class="stat-label">Happy Clients</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <div class="stat-card">
+                                    <div class="stat-number text-primary" data-toggle="counter-up">35</div>
+                                    <div class="stat-label">Projects Done</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SKILLS -->
+                    <section id="skills" class="section wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="section-header">
+                            <span class="section-tag">What I Know</span>
+                            <h2 class="section-title">Skills</h2>
+                        </div>
+
+                        <div class="row g-4 mb-5">
+                            <div class="col-sm-6">
+                                <div class="skill-bar">
+                                    <div class="skill-info"><span>HTML5</span><span>95%</span></div>
+                                    <div class="progress"><div class="progress-bar" style="--target:95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-info"><span>CSS3 / SASS</span><span>85%</span></div>
+                                    <div class="progress"><div class="progress-bar bar-warning" style="--target:85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-info"><span>JavaScript</span><span>90%</span></div>
+                                    <div class="progress"><div class="progress-bar bar-info" style="--target:90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-info"><span>PHP</span><span>88%</span></div>
+                                    <div class="progress"><div class="progress-bar bar-danger" style="--target:88%" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div></div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="skill-bar">
+                                    <div class="skill-info"><span>React.js</span><span>85%</span></div>
+                                    <div class="progress"><div class="progress-bar bar-warning" style="--target:85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-info"><span>Angular</span><span>90%</span></div>
+                                    <div class="progress"><div class="progress-bar bar-success" style="--target:90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-info"><span>WordPress</span><span>82%</span></div>
+                                    <div class="progress"><div class="progress-bar bar-info" style="--target:82%" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"></div></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-info"><span>Bootstrap / Tailwind</span><span>90%</span></div>
+                                    <div class="progress"><div class="progress-bar" style="--target:90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tech Tags -->
+                        <div class="tech-tags">
+                            <span class="tech-tag"><i class="fab fa-react"></i> React.js</span>
+                            <span class="tech-tag"><i class="fab fa-angular"></i> Angular</span>
+                            <span class="tech-tag"><i class="fab fa-node-js"></i> Node.js</span>
+                            <span class="tech-tag"><i class="fab fa-php"></i> PHP</span>
+                            <span class="tech-tag"><i class="fas fa-database"></i> MySQL</span>
+                            <span class="tech-tag"><i class="fas fa-leaf"></i> MongoDB</span>
+                            <span class="tech-tag"><i class="fas fa-plug"></i> REST APIs</span>
+                            <span class="tech-tag"><i class="fab fa-git-alt"></i> Git</span>
+                            <span class="tech-tag"><i class="fab fa-figma"></i> Figma</span>
+                            <span class="tech-tag"><i class="fab fa-wordpress"></i> WordPress</span>
+                            <span class="tech-tag"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+                            <span class="tech-tag"><i class="fas fa-wind"></i> Tailwind CSS</span>
+                        </div>
+                    </section>
+
+                    <!-- EXPERIENCE -->
+                    <section id="experience" class="section wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="section-header">
+                            <span class="section-tag">My Journey</span>
+                            <h2 class="section-title">Experience</h2>
+                        </div>
+                        <div class="timeline">
+
+                            <!-- Job 1 -->
+                            <div class="timeline-item">
+                                <div class="timeline-dot"><i class="fas fa-code"></i></div>
+                                <div class="timeline-card">
+                                    <div class="timeline-header">
+                                        <div>
+                                            <h5 class="timeline-role">Software Developer</h5>
+                                            <p class="timeline-company"><i class="fas fa-building me-1"></i>AnvayoSolution &nbsp;|&nbsp; <i class="fas fa-map-marker-alt me-1"></i>Ahmedabad &nbsp;|&nbsp; <span>Nov 2025 – Present</span></p>
+                                        </div>
+                                        <span class="timeline-badge current">Current</span>
+                                    </div>
+                                    <ul class="timeline-desc">
+                                        <li>Developed and maintained scalable full-stack web applications using React.js, Node.js, and Express.js, serving thousands of active users.</li>
+                                        <li>Designed and implemented responsive user interfaces, improving user experience and ensuring cross-browser compatibility across desktop and mobile devices.</li>
+                                        <li>Built and integrated RESTful APIs to support frontend functionality, enabling seamless communication between client and server applications.</li>
+                                        <li>Developed authentication and authorization systems using JWT-based security, ensuring secure access control and user management.</li>
+                                        <li>Optimized application performance through efficient state management, database query optimization, and code refactoring, reducing page load times and improving responsiveness.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Job 2 -->
+                            <div class="timeline-item">
+                                <div class="timeline-dot"><i class="fas fa-laptop-code"></i></div>
+                                <div class="timeline-card">
+                                    <div class="timeline-header">
+                                        <div>
+                                            <h5 class="timeline-role">Frontend Developer</h5>
+                                            <p class="timeline-company"><i class="fas fa-building me-1"></i>AUM Imagineering Pvt. Ltd. &nbsp;|&nbsp; <i class="fas fa-map-marker-alt me-1"></i>Ahmedabad &nbsp;|&nbsp; <span>|July2024–Aug2025</span></p>
+                                        </div>
+                                    </div>
+                                    <ul class="timeline-desc">
+                                        <li>Developed and maintained responsive, user-friendly websites and web applications for multiple clients across various industries.</li>
+                                        <li>Built modern user interfaces using HTML5, CSS3, JavaScript, Bootstrap, and React.js, ensuring seamless user experiences across desktop, tablet, and mobile devices.</li>
+                                        <li>Collaborated closely with UI/UX designers to convert Figma designs into pixel-perfect, responsive web pages while maintaining design consistency and accessibility standards.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Job 3 -->
+                            <div class="timeline-item">
+                                <div class="timeline-dot"><i class="fas fa-paint-brush"></i></div>
+                                <div class="timeline-card">
+                                    <div class="timeline-header">
+                                        <div>
+                                            <h5 class="timeline-role">Web Designer</h5>
+                                            <p class="timeline-company"><i class="fas fa-building me-1"></i>Archer Technology &nbsp;|&nbsp; <i class="fas fa-map-marker-alt me-1"></i>Amreli &nbsp;|&nbsp; <span>|May2023–July2024</span></p>
+                                        </div>
+                                    </div>
+                                    <ul class="timeline-desc">
+                                        <li>Designed and developed responsive websites using HTML, CSS, JavaScript, and Bootstrap.</li>
+                                        <li>Converted design mockups and client requirements into functional, user-friendly web pages.</li>
+                                        <li>Ensured cross-browser compatibility and mobile responsiveness across various devices.</li>
+                                        <li>Optimized website performance, loading speed, and overall user experience.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- EDUCATION -->
+                    <section id="education" class="section wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="section-header">
+                            <span class="section-tag">Academic Background</span>
+                            <h2 class="section-title">Education</h2>
+                        </div>
+                        <div class="timeline">
+
+                            <div class="timeline-item">
+                                <div class="timeline-dot edu"><i class="fas fa-graduation-cap"></i></div>
+                                <div class="timeline-card">
+                                    <div class="timeline-header">
+                                        <div>
+                                            <h5 class="timeline-role">Master of Computer Applications (MCA)</h5>
+                                            <p class="timeline-company"><i class="fas fa-university me-1"></i>Surendranager University &nbsp;|&nbsp; <span>2021 – 2023</span></p>
+                                        </div>
+                                        <span class="timeline-badge edu-badge">Master's</span>
+                                    </div>
+                                    <p class="timeline-text">Specialised in Web Technologies, Software Engineering and Database Management. Graduated with distinction.</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-dot edu"><i class="fas fa-book"></i></div>
+                                <div class="timeline-card">
+                                    <div class="timeline-header">
+                                        <div>
+                                            <h5 class="timeline-role">Bachelor of Computer Applications (BCA)</h5>
+                                            <p class="timeline-company"><i class="fas fa-university me-1"></i>Saurastra University &nbsp;|&nbsp; <span>2018 – 2021</span></p>
+                                        </div>
+                                        <span class="timeline-badge edu-badge">Bachelor's</span>
+                                    </div>
+                                    <p class="timeline-text">Core subjects: Data Structures, OOP, Networking, Web Development and Databases.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- SERVICES -->
+                    <section id="services" class="section wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="section-header">
+                            <span class="section-tag">What I Offer</span>
+                            <h2 class="section-title">Services</h2>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="service-card">
+                                    <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                                    <h5>Web Development</h5>
+                                    <p>Full-stack web apps using React, Angular, Node.js and PHP. Clean code, fast performance, secure architecture.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="service-card">
+                                    <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+                                    <h5>UI / UX Design</h5>
+                                    <p>Crafting user-first interfaces with Figma and Adobe XD. From wireframes to polished, interactive prototypes.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="service-card">
+                                    <div class="service-icon"><i class="fab fa-wordpress"></i></div>
+                                    <h5>WordPress Development</h5>
+                                    <p>Custom themes, plugins, and WooCommerce stores. Fast, SEO-ready and easy to manage.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="service-card">
+                                    <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                                    <h5>Responsive Design</h5>
+                                    <p>Mobile-first, cross-browser compatible layouts that look great on every screen size and device.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="service-card">
+                                    <div class="service-icon"><i class="fas fa-search"></i></div>
+                                    <h5>SEO Optimisation</h5>
+                                    <p>Technical SEO, performance optimisation, and Core Web Vitals improvements to boost your rankings.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="service-card">
+                                    <div class="service-icon"><i class="fas fa-plug"></i></div>
+                                    <h5>API Integration</h5>
+                                    <p>Third-party API integration, payment gateways, CRMs, and custom REST / GraphQL API development.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PORTFOLIO -->
+                    <section id="portfolio" class="section wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="section-header">
+                            <span class="section-tag">Our Latest Projects</span>
+                            <h2 class="section-title">Portfolio</h2>
+                        </div>
+
+                        <!-- Filter Tabs -->
+                        <div class="portfolio-filter-wrap mb-5">
+                            <ul class="portfolio-filters" id="portfolio-flters">
+                                <li class="filter-btn active" data-filter="*">
+                                    <i class="fas fa-border-all"></i><span>All Projects</span>
+                                </li>
+                                <li class="filter-btn" data-filter=".first">
+                                    <i class="fas fa-paint-brush"></i><span>Design</span>
+                                </li>
+                                <li class="filter-btn" data-filter=".second">
+                                    <i class="fas fa-code"></i><span>Development</span>
+                                </li>
+                            </ul>
+                            <span class="portfolio-count" id="portfolio-count">5 Projects</span>
+                        </div>
+
+                        <!-- Grid — 5 cards in one row -->
+                        <div class="portfolio-container">
+
+                            <!-- Card 1 -->
+                            <div class="portfolio-item first">
+                                <!-- hidden gallery images for lightbox group -->
+                                <a href="img/portfolio-1.jpg" data-lightbox="proj-1" data-title="E-Commerce Platform UI — Screen 1" class="d-none">1</a>
+                                <a href="img/portfolio-2.jpg" data-lightbox="proj-1" data-title="E-Commerce Platform UI — Screen 2" class="d-none">2</a>
+                                <a href="img/portfolio-3.jpg" data-lightbox="proj-1" data-title="E-Commerce Platform UI — Screen 3" class="d-none">3</a>
+                                <div class="pf-card pf-clickable" data-gallery="proj-1">
+                                    <div class="pf-img-wrap">
+                                        <img src="img/portfolio-1.jpg" alt="E-Commerce UI Design">
+                                        <div class="pf-glow"></div>
+                                        <div class="pf-hover-overlay">
+                                            <span class="pf-open-icon"><i class="fas fa-images"></i></span>
+                                        </div>
+                                    </div>
+                                    <div class="pf-body">
+                                        <div class="pf-top">
+                                            <span class="pf-badge design">UI Design</span>
+                                        </div>
+                                        <h5 class="pf-title">E-Commerce Platform UI</h5>
+                                        <p class="pf-desc">Dark-theme e-commerce dashboard with product management and analytics.</p>
+                                        <div class="pf-stack">
+                                            <span>Figma</span><span>HTML</span><span>Bootstrap</span>
+                                        </div>
+                                        <div class="pf-actions">
+                                            <span class="pf-btn-preview"><i class="fas fa-images"></i> View Gallery</span>
+                                            <a href="#" class="pf-btn-code" onclick="event.stopPropagation()"><i class="fab fa-github"></i> Code</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="portfolio-item second">
+                                <a href="img/portfolio-2.jpg" data-lightbox="proj-2" data-title="React Admin Dashboard — Screen 1" class="d-none">1</a>
+                                <a href="img/portfolio-3.jpg" data-lightbox="proj-2" data-title="React Admin Dashboard — Screen 2" class="d-none">2</a>
+                                <a href="img/portfolio-4.jpg" data-lightbox="proj-2" data-title="React Admin Dashboard — Screen 3" class="d-none">3</a>
+                                <div class="pf-card pf-clickable" data-gallery="proj-2">
+                                    <div class="pf-img-wrap">
+                                        <img src="img/portfolio-2.jpg" alt="React Dashboard App">
+                                        <div class="pf-glow"></div>
+                                        <div class="pf-hover-overlay">
+                                            <span class="pf-open-icon"><i class="fas fa-images"></i></span>
+                                        </div>
+                                    </div>
+                                    <div class="pf-body">
+                                        <div class="pf-top">
+                                            <span class="pf-badge dev">Development</span>
+                                        </div>
+                                        <h5 class="pf-title">React Admin Dashboard</h5>
+                                        <p class="pf-desc">Real-time analytics with charts, user management and dark/light mode.</p>
+                                        <div class="pf-stack">
+                                            <span>React.js</span><span>Redux</span><span>Chart.js</span>
+                                        </div>
+                                        <div class="pf-actions">
+                                            <span class="pf-btn-preview"><i class="fas fa-images"></i> View Gallery</span>
+                                            <a href="#" class="pf-btn-link" onclick="event.stopPropagation()"><i class="fas fa-external-link-alt"></i> Live</a>
+                                            <a href="#" class="pf-btn-code" onclick="event.stopPropagation()"><i class="fab fa-github"></i> Code</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div class="portfolio-item first">
+                                <a href="img/portfolio-3.jpg" data-lightbox="proj-3" data-title="WordPress Business Theme — Screen 1" class="d-none">1</a>
+                                <a href="img/portfolio-4.jpg" data-lightbox="proj-3" data-title="WordPress Business Theme — Screen 2" class="d-none">2</a>
+                                <a href="img/portfolio-1.jpg" data-lightbox="proj-3" data-title="WordPress Business Theme — Screen 3" class="d-none">3</a>
+                                <div class="pf-card pf-clickable" data-gallery="proj-3">
+                                    <div class="pf-img-wrap">
+                                        <img src="img/portfolio-3.jpg" alt="WordPress Business Theme">
+                                        <div class="pf-glow"></div>
+                                        <div class="pf-hover-overlay">
+                                            <span class="pf-open-icon"><i class="fas fa-images"></i></span>
+                                        </div>
+                                    </div>
+                                    <div class="pf-body">
+                                        <div class="pf-top">
+                                            <span class="pf-badge design">UI Design</span>
+                                        </div>
+                                        <h5 class="pf-title">WordPress Business Theme</h5>
+                                        <p class="pf-desc">Custom WooCommerce theme, SEO-ready and fully responsive.</p>
+                                        <div class="pf-stack">
+                                            <span>WordPress</span><span>PHP</span><span>WooCommerce</span>
+                                        </div>
+                                        <div class="pf-actions">
+                                            <span class="pf-btn-preview"><i class="fas fa-images"></i> View Gallery</span>
+                                            <a href="#" class="pf-btn-link" onclick="event.stopPropagation()"><i class="fas fa-external-link-alt"></i> Live</a>
+                                            <a href="#" class="pf-btn-code" onclick="event.stopPropagation()"><i class="fab fa-github"></i> Code</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 4 -->
+                            <div class="portfolio-item second">
+                                <a href="img/portfolio-4.jpg" data-lightbox="proj-4" data-title="Angular CRM System — Screen 1" class="d-none">1</a>
+                                <a href="img/portfolio-1.jpg" data-lightbox="proj-4" data-title="Angular CRM System — Screen 2" class="d-none">2</a>
+                                <a href="img/portfolio-2.jpg" data-lightbox="proj-4" data-title="Angular CRM System — Screen 3" class="d-none">3</a>
+                                <div class="pf-card pf-clickable" data-gallery="proj-4">
+                                    <div class="pf-img-wrap">
+                                        <img src="img/portfolio-4.jpg" alt="Angular CRM System">
+                                        <div class="pf-glow"></div>
+                                        <div class="pf-hover-overlay">
+                                            <span class="pf-open-icon"><i class="fas fa-images"></i></span>
+                                        </div>
+                                    </div>
+                                    <div class="pf-body">
+                                        <div class="pf-top">
+                                            <span class="pf-badge dev">Development</span>
+                                        </div>
+                                        <h5 class="pf-title">Angular CRM System</h5>
+                                        <p class="pf-desc">Enterprise CRM with role-based access and pipeline management.</p>
+                                        <div class="pf-stack">
+                                            <span>Angular</span><span>TypeScript</span><span>Node.js</span>
+                                        </div>
+                                        <div class="pf-actions">
+                                            <span class="pf-btn-preview"><i class="fas fa-images"></i> View Gallery</span>
+                                            <a href="#" class="pf-btn-link" onclick="event.stopPropagation()"><i class="fas fa-external-link-alt"></i> Live</a>
+                                            <a href="#" class="pf-btn-code" onclick="event.stopPropagation()"><i class="fab fa-github"></i> Code</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 5 -->
+                            <div class="portfolio-item first second">
+                                <a href="img/portfolio-1.jpg" data-lightbox="proj-5" data-title="Mobile App UI Kit — Screen 1" class="d-none">1</a>
+                                <a href="img/portfolio-2.jpg" data-lightbox="proj-5" data-title="Mobile App UI Kit — Screen 2" class="d-none">2</a>
+                                <a href="img/portfolio-3.jpg" data-lightbox="proj-5" data-title="Mobile App UI Kit — Screen 3" class="d-none">3</a>
+                                <div class="pf-card pf-clickable" data-gallery="proj-5">
+                                    <div class="pf-img-wrap">
+                                        <img src="img/portfolio-1.jpg" alt="Mobile App UI">
+                                        <div class="pf-glow"></div>
+                                        <div class="pf-hover-overlay">
+                                            <span class="pf-open-icon"><i class="fas fa-images"></i></span>
+                                        </div>
+                                    </div>
+                                    <div class="pf-body">
+                                        <div class="pf-top">
+                                            <span class="pf-badge design">UI Design</span>
+                                            <span class="pf-badge dev">Dev</span>
+                                        </div>
+                                        <h5 class="pf-title">Mobile App UI Kit</h5>
+                                        <p class="pf-desc">40+ screens — onboarding, auth, dashboard and profile flows.</p>
+                                        <div class="pf-stack">
+                                            <span>Figma</span><span>React Native</span>
+                                        </div>
+                                        <div class="pf-actions">
+                                            <span class="pf-btn-preview"><i class="fas fa-images"></i> View Gallery</span>
+                                            <a href="#" class="pf-btn-link" onclick="event.stopPropagation()"><i class="fas fa-external-link-alt"></i> Live</a>
+                                            <a href="#" class="pf-btn-code" onclick="event.stopPropagation()"><i class="fab fa-github"></i> Code</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div><!-- /portfolio-container -->
+                    </section>
+
+
+                    <!-- FOOTER -->
+                    <footer class="site-footer wow fadeIn" data-wow-delay="0.1s">
+                        <!-- <div class="d-flex justify-content-center gap-3 mb-4">
+                            <a class="footer-social" href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a class="footer-social" href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a class="footer-social" href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a class="footer-social" href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        </div> -->
+                        <div class="footer-links d-flex justify-content-center gap-4 mb-3">
+                            <a href="#about">About</a>
+                            <a href="#skills">Skills</a>
+                            <a href="#experience">Experience</a>
+                        </div>
+                        <p class="footer-copy">&copy; 2024 <strong>Arpit Buch</strong>. All rights reserved.</p>
+                    </footer>
+
+                </div><!-- /main-content -->
+            </div><!-- /main-col -->
+
+    </div><!-- /layout-container -->
+
+    <!-- JS Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/isotope/isotope.pkgd.min.js"></script>
+    <script src="lib/lightbox/js/lightbox.min.js"></script>
+    <script src="lib/typed/typed.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

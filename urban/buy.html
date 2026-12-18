@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buy | Urban Land Bank</title>
+  <meta name="description" content="Buy land with Urban Land Bank — Residential, Agriculture, Commercial and Industrial land listings.">
+  <meta name="theme-color" content="#173D32">
+  <link rel="icon" href="assets/icons/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/animations.css" rel="stylesheet">
+  <link href="assets/css/responsive.css" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="buy">
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-hero no-media">
+    <div class="container" data-reveal>
+      <nav aria-label="breadcrumb"><ol class="breadcrumb breadcrumb-ulb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Buy</li></ol></nav>
+      <h1>Buy</h1>
+    </div>
+  </section>
+
+  <section class="section" id="listings">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-8 col-xl-9">
+          <form class="list-toolbar form-ulb" id="buySearch" role="search" aria-label="Search for properties">
+            <div class="toolbar-search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <label class="visually-hidden" for="filterSearch">Search of Properties</label>
+              <input type="search" class="form-control" id="filterSearch" placeholder="Search of Properties" autocomplete="off">
+            </div>
+            <label class="visually-hidden" for="filterMode">Buy or Sale</label>
+            <select class="form-select" id="filterMode" name="mode"><option value="buy">Buy</option><option value="sale">Sale</option></select>
+            <label class="visually-hidden" for="filterType">Property Type</label>
+            <select class="form-select" id="filterType" data-fill="landtypes"><option value="">Property Type</option></select>
+            <button class="btn btn-green" type="submit">Find Now</button>
+          </form>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div class="result-count" id="resultCount" aria-live="polite"></div>
+            <div class="chip-row" id="activeChips"></div>
+          </div>
+          <div class="row g-4" id="listingGrid"></div>
+        </div>
+
+        <aside class="col-lg-4 col-xl-3">
+          <div class="sticky-side">
+            <div class="side-card">
+              <h4>Hot Properties</h4>
+              <div data-hot-properties></div>
+            </div>
+            <div class="side-card">
+              <h4>Advertisements</h4>
+              <div class="ad-list">
+                <a href="http://la-alphonso.com/" target="_blank" rel="noopener sponsored"><img src="assets/images/ad-la-alphonso.jpg" alt="Destination Wedding at La-Alphonso Marina Resort &amp; Spa, Morjim Beach, Goa" loading="lazy"></a>
+                <a href="http://starraysdiamond.in/" target="_blank" rel="noopener sponsored"><img src="assets/images/ad-starrays.jpg" alt="Exclusive Diamond Jewellery — Perfect for Wedding" loading="lazy"></a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/properties.js"></script>
+<script src="assets/js/forms.js"></script>
+</body>
+</html>

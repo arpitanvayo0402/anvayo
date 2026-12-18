@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Urban Land Bank — Responsive layer (desktop-first, Bootstrap breakpoints)
+   xl ≥1200 · lg ≥992 · md ≥768 · sm ≥576
+   ========================================================================== */
+
+/* ---------- ≤1199px : laptop ---------- */
+@media (max-width: 1199.98px) {
+  :root { --section-y: 92px; }
+  .ulb-nav .nav-link { padding: .5rem .7rem !important; }
+  .ulb-nav .nav-link::after { left: .7rem; right: .7rem; }
+  .rail { grid-auto-columns: calc((100% - 24px) / 2); }
+  .gallery { grid-template-rows: 210px 210px; }
+  .news-card { grid-template-columns: 240px 1fr; }
+}
+
+/* ---------- ≤991px : tablet — collapsed navigation ---------- */
+@media (max-width: 991.98px) {
+  :root { --section-y: 80px; --nav-h: 72px; }
+  .ulb-nav.is-scrolled { --nav-h: 66px; }
+  .ulb-nav .navbar-collapse {
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--ulb-cream); border-bottom: 1px solid var(--ulb-line); box-shadow: var(--shadow);
+    padding: 8px 24px 24px; max-height: calc(100vh - var(--nav-h)); overflow-y: auto;
+  }
+  .ulb-nav .nav-link { padding: .85rem 0 !important; font-size: 1rem; border-bottom: 1px solid var(--ulb-line); }
+  .ulb-nav .nav-link::after { display: none; }
+  .nav-actions { margin: 20px 0 0; }
+  .nav-actions .btn { width: 100%; }
+  .brand-logo { width: 44px; height: 44px; }
+  .brand-logo img { width: 34px; }
+
+  .hero .carousel-item { height: 78vh; min-height: 560px; }
+  .hero-caption { padding-bottom: 130px; }
+  .hero .carousel-indicators { bottom: 140px; }
+  .hero-controls { display: none; }
+  .hero-search-wrap { margin-top: -90px; }
+  .rail { grid-auto-columns: calc((100% - 24px) / 2); }
+  .sticky-side { position: static; }
+  .toc { position: static; grid-auto-flow: column; overflow-x: auto; padding-bottom: 4px; }
+  .toc a { white-space: nowrap; }
+  .detail-key { grid-template-columns: repeat(2, 1fr); }
+  .detail-key > div:nth-child(2) { border-right: 0; }
+  .detail-key > div:nth-child(-n+2) { border-bottom: 1px solid var(--ulb-line); }
+  .img-frame { max-width: 600px; }
+  .year-badge { right: 0; }
+  .accordion-ulb .accordion-body { padding-right: 4px; }
+}
+
+/* ---------- ≤767px : large phones ---------- */
+@media (max-width: 767.98px) {
+  :root { --section-y: 64px; }
+  .container { padding-left: 16px; padding-right: 16px; }
+  .g-5, .gx-5 { --bs-gutter-x: 1.5rem; }
+  .section-head { margin-bottom: 32px; }
+  .hero .carousel-item { height: 82vh; min-height: 540px; }
+  .hero .carousel-indicators { padding: 0 16px; }
+  .search-panel { padding: 20px 16px; }
+  .page-hero { padding: calc(var(--nav-h) + 48px) 0 48px; }
+  .rail { grid-auto-columns: 84%; gap: 16px; }
+  .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 230px 120px; }
+  .gallery button:first-child { grid-column: span 2; grid-row: auto; }
+  .gallery button:nth-child(4) { grid-column: auto; display: none; }
+  .form-card { padding: 26px 18px; }
+  .aside-card { padding: 22px 18px; }
+  .upload-row { grid-template-columns: 1fr; gap: 6px; }
+  .lightbox { padding: 70px 12px; }
+  .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 16px; transform: none; }
+  .lightbox .lb-prev { left: calc(50% - 64px); }
+  .lightbox .lb-next { right: calc(50% - 64px); }
+  .news-card { grid-template-columns: 1fr; }
+  .news-media { aspect-ratio: 16 / 9; min-height: 0; }
+  .news-body { padding: 22px; }
+  .list-toolbar .form-select, .list-toolbar .btn { flex: 1 1 100%; }
+  .ulb-footer { padding-top: 64px; }
+  .footer-bottom { margin-top: 44px; }
+  .year-badge { padding: 14px 18px; bottom: 50px; }
+  .year-badge strong { font-size: 1.8rem; }
+  .map-frame iframe { height: 320px; }
+}
+
+/* ---------- ≤575px : phones ---------- */
+@media (max-width: 575.98px) {
+  .brand-name { font-size: 1.15rem; }
+  .detail-key > div { padding: 16px; }
+  .detail-key strong { font-size: 1.05rem; }
+  .prop-body { padding: 18px 18px 0; }
+  .prop-foot { padding: 12px 18px; }
+  .back-to-top { right: 16px; bottom: 16px; width: 46px; height: 46px; }
+  .accordion-ulb .accordion-button { font-size: 1.03rem; padding: 18px 2px; }
+}

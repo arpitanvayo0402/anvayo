@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160b2b">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="logo/favicon-192.png">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<title>Anvayo — The Future of School Management</title>
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10081f;--violet:#a56bff;--pink:#ed8cff;--white:#fcf8ff;--muted:#b8abc9;--line:#ffffff20}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;overflow-x:hidden;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-5;background:radial-gradient(ellipse at 12% 14%,#57258a66,transparent 35%),radial-gradient(ellipse at 90% 20%,#a83a9d30,transparent 31%),radial-gradient(ellipse at 55% 100%,#32207880,transparent 43%),#10081f}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-4;pointer-events:none;opacity:.6}
+.blob{position:fixed;z-index:-3;width:400px;height:400px;border-radius:50%;filter:blur(90px);opacity:.23;pointer-events:none;animation:blobDrift 15s ease-in-out infinite alternate}.blob.a{background:#8b42ff;left:-190px;top:20%}.blob.b{background:#ec5fd0;right:-200px;bottom:5%;animation-delay:-7s}
+header{height:86px;max-width:1320px;margin:auto;padding:0 34px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-size:25px;font-weight:800;letter-spacing:-1.2px}.logo{height:40px;width:40px;border-radius:13px;background:linear-gradient(135deg,#f0b8ff,#9d60ff 55%,#5522a5);display:grid;place-items:center;box-shadow:0 0 32px #a56bff55}.logo svg{width:24px;filter:drop-shadow(0 2px 2px #31124b55)}.brand em{font-style:normal;color:#d5b1ff}
+.status{display:flex;align-items:center;gap:9px;border:1px solid #ffffff22;background:#ffffff0b;padding:10px 15px;border-radius:999px;color:#e8d9f7;font-size:12px;letter-spacing:.2px;backdrop-filter:blur(16px)}.status-dot{width:7px;height:7px;background:#70f2b0;border-radius:50%;box-shadow:0 0 0 5px #70f2b01b;animation:blink 1.7s infinite}
+main{max-width:1320px;margin:auto;padding:35px 34px 76px;display:grid;grid-template-columns:.91fr 1.09fr;gap:52px;align-items:center;min-height:calc(100vh - 154px)}
+.left{position:relative;z-index:2;animation:enter .9s cubic-bezier(.2,.8,.2,1) both}
+.kicker{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid #c69aff40;border-radius:99px;background:linear-gradient(100deg,#8d4be51f,#e86dd014);font-size:11px;letter-spacing:1.45px;text-transform:uppercase;color:#e0c7ff;font-weight:700}.kicker .star{font-size:16px;color:#e5aaff;animation:spin 7s linear infinite}
+h1{font:800 clamp(48px,5.2vw,76px)/1.02 Manrope,sans-serif;letter-spacing:-3.8px;margin:25px 0 21px;max-width:670px}h1 .line2{display:block;background:linear-gradient(100deg,#d8b7ff 0%,#a16aff 40%,#ff9adf 88%);background-size:200% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shine 5s linear infinite,lineUp 1s .6s cubic-bezier(.2,.8,.2,1) both}@keyframes lineUp{from{opacity:0;translate:0 40px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:none}}
+.lead{font-size:16px;line-height:1.85;color:#bcb0ce;max-width:520px;margin:0 0 27px}.lead strong{color:#f5eaff;font-weight:600}
+.form-row{display:flex;gap:10px;max-width:510px;margin:0 0 13px}.form-row input{flex:1;min-width:0;height:56px;border:1px solid #ffffff26;border-radius:15px;background:#ffffff0b;color:white;padding:0 17px;font:500 14px "DM Sans";outline:none;transition:.25s;backdrop-filter:blur(10px)}.form-row input::placeholder{color:#a99ab9}.form-row input:focus{border-color:#bc8aff;box-shadow:0 0 0 4px #a56bff20;background:#ffffff10}
+.form-row button{position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:15px;padding:0 21px;background:linear-gradient(110deg,#8b4de8,#c06bdf,#f087d5);color:white;font:700 14px "DM Sans";cursor:pointer;box-shadow:0 9px 32px #a14ee944;transition:transform .25s,box-shadow .25s}.form-row button:before{content:"";position:absolute;z-index:-1;top:-80%;left:-35%;width:25%;height:260%;background:#ffffff55;transform:rotate(25deg);animation:buttonShine 4s ease-in-out infinite}.form-row button:hover{transform:translateY(-3px);box-shadow:0 14px 38px #a14ee966}
+.form-note{color:#8f81a3;font-size:11px;display:flex;align-items:center;gap:7px}.form-note svg{color:#bda0e9}
+.perks{display:flex;gap:21px;flex-wrap:wrap;margin-top:29px}.perk{display:flex;align-items:center;gap:8px;font-size:12px;color:#d5c8e4}.perk i{font-style:normal;width:28px;height:28px;border:1px solid #c99eff35;background:#a56bff12;border-radius:9px;display:grid;place-items:center;color:#d8b5ff}
+.right{position:relative;min-width:0;animation:enter .95s .14s cubic-bezier(.2,.8,.2,1) both}.stage{position:relative;perspective:1200px;padding:35px 22px 44px}
+.ring{position:absolute;left:50%;top:49%;width:min(94%,550px);aspect-ratio:1;border:1px solid #d7a8ff26;border-radius:50%;transform:translate(-50%,-50%);animation:spin 32s linear infinite}.ring:before,.ring:after{content:"";position:absolute;inset:10%;border:1px dashed #d7a8ff26;border-radius:50%}.ring:after{inset:22%;border-style:solid;border-color:#f0a9f322}
+.preview-shell{position:relative;z-index:1;transform:rotateY(-7deg) rotateX(2deg);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);border:1px solid #ffffff48;padding:10px;border-radius:23px;background:linear-gradient(135deg,#ffffff29,#ffffff08);box-shadow:0 40px 100px #0007,0 0 0 1px #bd8bff12,0 0 70px #a56bff18;backdrop-filter:blur(18px)}.stage:hover .preview-shell{transform:rotateY(0) rotateX(0) translateY(-5px)}.preview-shell:before{content:"";position:absolute;inset:-1px;border-radius:23px;padding:1px;background:linear-gradient(130deg,#f3c7ff99,#ffffff0c,#9e68ff88);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.preview{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 14px 45px #0003}
+.float{position:absolute;z-index:3;display:flex;align-items:center;gap:11px;padding:13px 16px;border:1px solid #ffffff2c;border-radius:16px;background:linear-gradient(140deg,#29183eeb,#1b1029e8);box-shadow:0 18px 40px #0004;backdrop-filter:blur(16px);animation:float 5.5s ease-in-out infinite}.float .ico{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(140deg,#b982ff35,#ef8eea1c);color:#e4b9ff;border:1px solid #d2a5ff2a}.ico svg{width:21px}.float b{display:block;font-size:12px;white-space:nowrap}.float small{display:block;color:#a99ab9;font-size:10px;margin-top:4px;white-space:nowrap}.f1{right:-5px;top:0;animation-delay:-1.8s}.f2{left:-22px;bottom:22px;animation-delay:-3.3s}.f3{right:2%;bottom:0;animation-delay:-.5s;padding:10px 13px}.f3 .ico{width:31px;height:31px}
+.orbit-icon{position:absolute;z-index:2;width:48px;height:48px;display:grid;place-items:center;border-radius:15px;border:1px solid #e2c6ff4c;background:#2a193cbd;color:#d8b5ff;box-shadow:0 10px 30px #0003;backdrop-filter:blur(12px);animation:float 6s ease-in-out infinite}.orbit-icon svg{width:23px}.o1{top:14%;left:-3%;transform:rotate(-10deg)}.o2{top:28%;right:-2%;animation-delay:-2s}.o3{bottom:17%;left:3%;animation-delay:-4s}
+.bottom{border-top:1px solid #ffffff12;max-width:1252px;margin:auto;padding:21px 34px 25px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#8e809e;font-size:11px}.bottom strong{color:#cdb0ec}.social-note{display:flex;align-items:center;gap:8px}.social-note span{width:5px;height:5px;border-radius:50%;background:#ad7cff}
+.toast{position:fixed;z-index:20;left:50%;bottom:24px;max-width:calc(100% - 32px);padding:14px 18px;border:1px solid #ffffff2b;border-radius:14px;background:#27133c;color:#fff;box-shadow:0 15px 45px #0008;font-size:13px;opacity:0;transform:translate(-50%,20px);transition:.3s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+/* Navigation */
+.topbar{position:sticky;top:0;z-index:30;transition:background .3s,box-shadow .3s,backdrop-filter .3s}.topbar.scrolled{background:#10081fd9;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 1px 0 #ffffff12,0 10px 30px #0004}
+.nav{display:flex;gap:4px;padding:5px;border:1px solid #ffffff18;border-radius:999px;background:#ffffff08;backdrop-filter:blur(16px)}.nav a{color:#cbbcdd;text-decoration:none;font-size:13px;font-weight:500;padding:8px 14px;border-radius:999px;transition:.25s}.nav a:hover{color:#fff;background:#ffffff12}.nav .nav-cta{display:none}
+.head-right{display:flex;align-items:center;gap:12px}
+.menu-btn{display:none;width:44px;height:44px;flex:none;border:1px solid #ffffff26;border-radius:13px;background:#ffffff0d;cursor:pointer;position:relative;backdrop-filter:blur(14px);transition:background .25s,border-color .25s}.menu-btn:hover{background:#ffffff18;border-color:#c69aff66}.menu-btn span{position:absolute;left:12px;width:18px;height:2px;border-radius:2px;background:#f1e6ff;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,top .35s}.menu-btn span:nth-child(1){top:15px}.menu-btn span:nth-child(2){top:21px;width:13px}.menu-btn span:nth-child(3){top:27px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){top:21px;transform:rotate(45deg)}.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0;transform:translateX(8px)}.menu-btn[aria-expanded="true"] span:nth-child(3){top:21px;transform:rotate(-45deg)}
+.nav-overlay{position:fixed;inset:0;z-index:25;background:#08031299;backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}.nav-overlay.show{opacity:1;pointer-events:auto}
+body.menu-open{overflow:hidden}
+/* Shared section styles */
+.section{max-width:1320px;margin:auto;padding:96px 34px;position:relative}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 56px}.sec-head h2,.split h2{font:800 clamp(34px,3.8vw,52px)/1.08 Manrope,sans-serif;letter-spacing:-2.2px;margin:20px 0 16px}.grad{background:linear-gradient(100deg,#d8b7ff 0%,#a16aff 45%,#ff9adf 90%);color:transparent;background-clip:text;-webkit-background-clip:text}.sec-head p,.split p{color:#bcb0ce;font-size:16px;line-height:1.85;margin:0}
+.glass{position:relative;border:1px solid #ffffff1c;border-radius:22px;background:linear-gradient(150deg,#ffffff10,#ffffff04);backdrop-filter:blur(14px);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}.glass:hover{transform:translateY(-6px);border-color:#c69aff55;box-shadow:0 22px 50px #0005,0 0 40px #a56bff1a}
+.ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(140deg,#b982ff35,#ef8eea1c);border:1px solid #d2a5ff2a;color:#e4b9ff}.ic svg{width:24px}
+/* About */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.split p+p{margin-top:16px}
+.about-list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:13px}.about-list li{display:flex;gap:12px;align-items:flex-start;color:#d5c8e4;font-size:14px;line-height:1.6}.about-list li i{font-style:normal;flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#a56bff1f;color:#d8b5ff;font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stat{padding:30px 26px}.stat b{display:block;font:800 44px/1 Manrope,sans-serif;letter-spacing:-2px}.stat span{display:block;color:#a99ab9;font-size:13px;margin-top:10px;line-height:1.5}.stat:nth-child(2),.stat:nth-child(4){translate:0 26px}
+/* Vision & mission */
+.vm{display:grid;grid-template-columns:1fr 1fr;gap:22px}.vm-card{padding:42px 38px;overflow:hidden}.vm-card:after{content:"";position:absolute;width:240px;height:240px;right:-80px;top:-80px;border-radius:50%;background:radial-gradient(#a56bff40,transparent 70%);pointer-events:none}.vm-card.alt:after{background:radial-gradient(#ed8cff38,transparent 70%)}.vm-card .tag{display:inline-block;margin:24px 0 10px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:#d8b5ff}.vm-card h3{font:800 26px/1.3 Manrope,sans-serif;letter-spacing:-.8px;margin:0 0 14px}.vm-card p{color:#bcb0ce;line-height:1.8;margin:0;font-size:15px}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}.value{padding:24px}.value b{display:block;font:700 16px Manrope,sans-serif;margin:16px 0 6px}.value span{color:#a99ab9;font-size:13px;line-height:1.6}.value .ic{width:42px;height:42px;border-radius:12px}.value .ic svg{width:20px}
+/* Modules */
+.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.module{padding:28px 24px}.module h3{font:700 17px Manrope,sans-serif;margin:20px 0 8px}.module p{color:#a99ab9;font-size:13px;line-height:1.7;margin:0}
+/* Why choose us */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.why-card{padding:34px 30px}.why-card .num{position:absolute;right:26px;top:22px;font:800 46px Manrope,sans-serif;color:#ffffff0d;letter-spacing:-2px}.why-card h3{font:700 19px Manrope,sans-serif;margin:22px 0 10px}.why-card p{color:#a99ab9;font-size:14px;line-height:1.75;margin:0}
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}.steps:before{content:"";position:absolute;left:16%;right:16%;top:31px;border-top:1px dashed #c69aff45}.step{text-align:center;position:relative}.step .dot{width:62px;height:62px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;font:800 20px Manrope,sans-serif;background:linear-gradient(140deg,#8b4de8,#f087d5);box-shadow:0 0 0 8px #10081f,0 0 34px #a56bff66}.step h3{font:700 19px Manrope,sans-serif;margin:0 0 10px}.step p{color:#a99ab9;font-size:14px;line-height:1.7;margin:0 auto;max-width:300px}
+/* FAQ */
+.faq{max-width:820px;margin:auto;display:grid;gap:12px}.faq details{border:1px solid #ffffff1c;border-radius:18px;background:#ffffff08;padding:0 24px;transition:border-color .3s,background .3s}.faq details[open]{border-color:#c69aff55;background:#ffffff0d}.faq summary{cursor:pointer;list-style:none;padding:21px 0;font:600 16px Manrope,sans-serif;display:flex;justify-content:space-between;gap:16px;align-items:center}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#a56bff1f;color:#d8b5ff;font-size:18px;transition:transform .3s}.faq details[open] summary:after{transform:rotate(45deg)}.faq details p{color:#bcb0ce;font-size:14px;line-height:1.8;margin:0 0 22px}
+/* CTA */
+.cta{max-width:1252px;margin:20px auto 96px;padding:64px 40px;text-align:center;border-radius:30px;border:1px solid #ffffff26;background:radial-gradient(ellipse at 20% 0%,#8b4de855,transparent 55%),radial-gradient(ellipse at 90% 100%,#f087d540,transparent 50%),#ffffff08;position:relative;overflow:hidden}.cta h2{font:800 clamp(32px,3.6vw,48px)/1.1 Manrope,sans-serif;letter-spacing:-2px;margin:0 0 14px}.cta p{color:#cbbcdd;max-width:560px;margin:0 auto 28px;line-height:1.8}.cta .form-row{margin:0 auto}
+/* Contact / demo */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}.contact h2{font:800 clamp(34px,3.8vw,52px)/1.08 Manrope,sans-serif;letter-spacing:-2.2px;margin:20px 0 16px}.contact-intro>p{color:#bcb0ce;font-size:16px;line-height:1.85;margin:0 0 30px;max-width:520px}
+.info-list{display:grid;gap:14px}.info{display:flex;gap:16px;align-items:center;padding:18px 20px;text-decoration:none;color:inherit}.info .ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#a56bff38,#ef8eea1f);border:1px solid #c69aff33;color:#e3ccff}.info .ic svg{width:20px}.info small{display:block;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:#b892e6}.info b{display:block;font:700 16px Manrope,sans-serif;margin:4px 0 3px;color:#fcf8ff}.info span{font-size:12px;color:#a99ab9}.info .go{margin-left:auto;color:#c69aff;transition:transform .3s}.info:hover .go{transform:translateX(4px)}.info .live{display:inline-flex;align-items:center;gap:6px;color:#7dffb3}.info .live:before{content:"";width:7px;height:7px;border-radius:50%;background:#7dffb3;box-shadow:0 0 8px #7dffb3}
+.wa{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:4px 10px;border-radius:99px;background:#25d36622;border:1px solid #25d36644;color:#7dffb3!important;font-size:11px!important;font-weight:600;text-decoration:none}.wa svg{width:12px}
+.demo-card{padding:34px;border-radius:26px;border:1px solid #ffffff22;background:radial-gradient(ellipse at 100% 0%,#f087d51f,transparent 50%),radial-gradient(ellipse at 0% 100%,#8b4de82b,transparent 55%),linear-gradient(150deg,#ffffff12,#ffffff05);backdrop-filter:blur(16px);box-shadow:0 30px 80px #0007,inset 0 1px 0 #ffffff1a;position:relative}.demo-card:after{content:"";position:absolute;top:-1px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#c69aff,#f087d5,transparent)}
+.demo-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#a56bff24;border:1px solid #c69aff3d;color:#e3ccff;font-size:11px;font-weight:600}.chip svg{width:12px}.free{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#bcb0ce}.free svg{width:14px;color:#7dffb3}
+.demo-card h3{font:800 24px Manrope,sans-serif;letter-spacing:-.6px;margin:18px 0 8px}.demo-card .sub{color:#a99ab9;font-size:13px;line-height:1.7;margin:0;padding-bottom:22px;border-bottom:1px solid #ffffff14}
+.demo-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.field{display:grid;gap:8px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:600;color:#e3d6f2}.field label i{color:#f087d5;font-style:normal}
+.input{position:relative}.input>svg{position:absolute;left:15px;top:16px;width:17px;color:#9d86bd;pointer-events:none;transition:color .25s}.input input,.input select,.input textarea{width:100%;height:50px;border:1px solid #ffffff22;border-radius:13px;background:#ffffff0a;color:#fff;padding:0 16px 0 44px;font:500 14px "DM Sans";outline:none;transition:.25s;appearance:none;-webkit-appearance:none}.input textarea{height:110px;padding:14px 16px 14px 44px;resize:vertical;line-height:1.6}.input select{cursor:pointer}.input select option{background:#1d1030;color:#fff}.input select:invalid{color:#a99ab9}.input .caret{left:auto;right:16px;top:17px;width:15px;color:#c69aff}
+.input input::placeholder,.input textarea::placeholder{color:#8e809e}.input input:focus,.input select:focus,.input textarea:focus{border-color:#bc8aff;background:#ffffff10;box-shadow:0 0 0 4px #a56bff20}.input:focus-within>svg{color:#d8b5ff}
+.demo-btn{grid-column:1/-1;position:relative;isolation:isolate;overflow:hidden;height:56px;border:0;border-radius:15px;background:linear-gradient(110deg,#8b4de8,#c06bdf,#f087d5);color:#fff;font:700 15px "DM Sans";cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 34px #a14ee955;transition:transform .25s,box-shadow .25s}.demo-btn:before{content:"";position:absolute;z-index:-1;top:-80%;left:-35%;width:25%;height:260%;background:#ffffff55;transform:rotate(25deg);animation:buttonShine 4s ease-in-out infinite}.demo-btn:hover{transform:translateY(-3px);box-shadow:0 16px 40px #a14ee977}.demo-btn svg{width:17px}
+.trust{grid-column:1/-1;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:#a99ab9}.trust span{display:inline-flex;align-items:center;gap:6px}.trust svg{width:14px;color:#c69aff}
+/* Contact effects */
+.contact{position:relative}.contact:before,.contact:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 14s ease-in-out infinite alternate}.contact:before{width:380px;height:380px;right:4%;top:-40px;background:#8b4de845}.contact:after{width:300px;height:300px;right:30%;bottom:-60px;background:#f087d530;animation-delay:-7s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.12)}100%{transform:translate(30px,-20px) scale(.95)}}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.demo-card:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 55%,#a56bff 70%,#f087d5 80%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:spinBorder 6s linear infinite;pointer-events:none}
+@keyframes spinBorder{to{--ang:360deg}}
+.demo-card{transition:box-shadow .5s}.demo-card:focus-within{box-shadow:0 30px 90px #0008,0 0 70px #a56bff33,inset 0 1px 0 #ffffff1a}
+.chip svg{animation:zap 2.4s ease-in-out infinite}@keyframes zap{0%,100%{opacity:1;transform:none}50%{opacity:.5;transform:scale(.8)}}
+.fprog{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:11px;color:#a99ab9;white-space:nowrap}.fbar{flex:1;height:5px;border-radius:9px;background:#ffffff12;overflow:hidden}.fbar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#8b4de8,#c06bdf,#f087d5);box-shadow:0 0 12px #c06bdf;transition:width .5s cubic-bezier(.2,.8,.2,1)}.fprog.full span{color:#7dffb3}
+.field label{transition:color .25s}.field:focus-within label{color:#e9b8ff}
+.input input:not(:placeholder-shown):valid{border-color:#7dffb340;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237dffb3' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;background-size:15px}
+.input input:focus,.input select:focus,.input textarea:focus{transform:translateY(-1px)}
+.demo-btn.loading{pointer-events:none;filter:saturate(.8)}.demo-btn.loading .lbl,.demo-btn.loading>svg{opacity:0}.demo-btn .spin{position:absolute;width:22px;height:22px;border-radius:50%;border:2.5px solid #ffffff55;border-top-color:#fff;opacity:0;animation:rot .8s linear infinite}.demo-btn.loading .spin{opacity:1}@keyframes rot{to{transform:rotate(360deg)}}.demo-btn.done{background:linear-gradient(110deg,#16a36a,#3fd394);box-shadow:0 12px 34px #2fd18a55}
+.info{overflow:hidden}.info:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff14,transparent);transform:skewX(-20deg);transition:left .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}.info:hover:after{left:130%}
+.info .live:before{animation:blink 1.7s infinite}
+@media(max-width:1000px){.contact{grid-template-columns:1fr;gap:40px}.contact:before{right:-10%;top:40%}}
+@media(max-width:560px){.demo-card{padding:26px 18px;border-radius:22px}.demo-form{grid-template-columns:1fr}.contact h2{letter-spacing:-1.4px}.contact-intro>p{font-size:14px}.info{padding:16px}.info b{font-size:15px}.input input,.input select,.input textarea{font-size:16px}}
+@media(max-width:360px){.contact h2{font-size:30px}}
+/* Footer */
+.site-footer{position:relative;overflow:hidden;background:radial-gradient(ellipse 55% 70% at 50% 0%,#8b4de82b,transparent 70%),radial-gradient(ellipse 40% 60% at 100% 100%,#f087d51c,transparent 70%),linear-gradient(#ffffff00,#0a0515)}.site-footer:before{content:"";position:absolute;top:0;left:50%;width:min(1100px,92%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#a56bff,#f087d5,#a56bff,transparent);background-size:200% 100%;animation:shine 6s linear infinite;box-shadow:0 0 18px #c06bdf}
+.foot-grid{position:relative;z-index:1;max-width:1320px;margin:auto;padding:72px 34px 44px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.3fr;gap:36px}.foot-about p{color:#a99ab9;font-size:14px;line-height:1.8;margin:18px 0 22px;max-width:320px}.foot-badge{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:7px 14px 7px 10px;border-radius:99px;border:1px solid #c69aff38;background:#a56bff14;color:#e3ccff;font-size:12px;font-weight:500}.foot-badge i{width:8px;height:8px;border-radius:50%;background:#7dffb3;box-shadow:0 0 0 0 #7dffb380;animation:ping 2s infinite}@keyframes ping{70%{box-shadow:0 0 0 8px #7dffb300}100%{box-shadow:0 0 0 0 #7dffb300}}
+.socials{display:flex;gap:10px}.socials a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid #ffffff1f;background:#ffffff08;color:#d8b5ff;transition:.3s}.socials a:hover{background:linear-gradient(135deg,#8b4de8,#f087d5);border-color:transparent;color:#fff;transform:translateY(-4px);box-shadow:0 12px 26px #c06bdf55}.socials svg{width:17px}
+.foot-col h4{position:relative;font:700 14px Manrope,sans-serif;margin:6px 0 22px;padding-bottom:12px;color:#f1e6ff;letter-spacing:.2px}.foot-col h4:after{content:"";position:absolute;left:0;bottom:0;width:24px;height:2px;border-radius:2px;background:linear-gradient(90deg,#a56bff,#f087d5)}.foot-col a,.foot-col span{display:block;color:#a99ab9;text-decoration:none;font-size:14px;margin-bottom:13px;transition:color .2s}.foot-col a:hover{color:#e8d4ff}.contact-line{display:flex!important;gap:12px;align-items:center}.contact-line svg{width:32px;height:32px;padding:8px;flex:none;border-radius:10px;border:1px solid #c69aff2e;background:#a56bff17;color:#d8b5ff;transition:.3s}a.contact-line:hover svg{background:linear-gradient(135deg,#8b4de8,#f087d5);border-color:transparent;color:#fff;box-shadow:0 8px 20px #c06bdf55}
+.foot-word{position:relative;text-align:center;font:800 clamp(72px,17vw,240px)/.78 Manrope,sans-serif;letter-spacing:-.06em;margin:4px 0 -.1em;background:linear-gradient(180deg,#c69aff30,#c69aff00 80%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;pointer-events:none}
+.reveal{opacity:0;transform:translateY(40px) scale(.97);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none;filter:none}
+.reveal[data-anim=left]{transform:translateX(-70px)}.reveal[data-anim=right]{transform:translateX(70px)}.reveal[data-anim=zoom]{transform:scale(.82)}.reveal[data-anim=flip]{transform:perspective(900px) rotateX(30deg) translateY(40px);transform-origin:center top}.reveal[data-anim=fade]{transform:none}.reveal[data-anim].in{transform:none}
+/* Effects */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:40;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#8b4de8,#c06bdf,#f087d5);box-shadow:0 0 12px #c06bdf}
+.cursor-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;z-index:-2;pointer-events:none;background:radial-gradient(circle,#a56bff2e,#ed8cff12 40%,transparent 68%);opacity:0;transition:opacity .5s}body.has-cursor .cursor-glow{opacity:1}
+.grad{background-size:200% auto;animation:shine 6s linear infinite}
+.glass{--mx:50%;--my:50%;--rx:0deg;--ry:0deg;isolation:isolate}.glass:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(380px circle at var(--mx) var(--my),#b982ff26,transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}.glass:hover:before{opacity:1}
+.glass:hover{transform:perspective(900px) translateY(-6px) rotateX(var(--rx)) rotateY(var(--ry))}
+.glass .ic{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,background .45s}.glass:hover .ic{transform:translateY(-3px) rotate(-8deg) scale(1.08);box-shadow:0 10px 26px #a56bff55;background:linear-gradient(140deg,#b982ff60,#ef8eea38)}
+.why-card .num{transition:color .4s,transform .45s}.why-card:hover .num{color:#c69aff33;transform:translateY(-4px)}
+.marquee{overflow:hidden;border-block:1px solid #ffffff14;background:#ffffff05;padding:20px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}.marquee-track{display:flex;width:max-content;animation:marquee 32s linear infinite}.marquee:hover .marquee-track{animation-play-state:paused}.marquee-track span{display:flex;align-items:center;gap:26px;padding-right:26px;font:700 clamp(18px,2vw,26px) Manrope,sans-serif;letter-spacing:-.6px;color:#d9c6f0;white-space:nowrap}.marquee-track span i{font-style:normal;color:#c06bdf;font-size:.75em;animation:spin 6s linear infinite;display:inline-block}.marquee-track span:nth-child(even){color:transparent;-webkit-text-stroke:1px #c69aff99}
+.step .dot{position:relative}.step .dot:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #c06bdf;animation:pulse 2.6s ease-out infinite}.step:nth-child(2) .dot:after{animation-delay:.8s}.step:nth-child(3) .dot:after{animation-delay:1.6s}
+.steps:before{border:0;height:2px;background:repeating-linear-gradient(90deg,#c69aff88 0 8px,transparent 8px 16px);background-size:32px 2px;animation:dash 1.2s linear infinite}
+.cta{isolation:isolate;background:none}.cta:before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:200%;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(from 0deg,transparent 0 25%,#a56bff 35%,transparent 45% 75%,#ed8cff 85%,transparent 95%);animation:spin 7s linear infinite}.cta:after{content:"";position:absolute;z-index:-1;inset:1.5px;border-radius:29px;background:radial-gradient(ellipse at 20% 0%,#8b4de855,transparent 55%),radial-gradient(ellipse at 90% 100%,#f087d540,transparent 50%),#170c2a}
+.foot-col a:not(.contact-line){position:relative;width:fit-content}.foot-col a:not(.contact-line):after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;background:linear-gradient(90deg,#c06bdf,#f087d5);transform:scaleX(0);transform-origin:right;transition:transform .35s}.foot-col a:not(.contact-line):hover:after{transform:scaleX(1);transform-origin:left}
+.to-top{position:fixed;right:22px;bottom:22px;z-index:35;width:52px;height:52px;border:0;border-radius:50%;cursor:pointer;background:#1d1030e6;color:#f1e6ff;box-shadow:0 12px 30px #0006;backdrop-filter:blur(12px);display:grid;place-items:center;opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1)}.to-top.show{opacity:1;transform:none;pointer-events:auto}.to-top:hover{transform:translateY(-4px)}.to-top svg.ring-p{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}.to-top .arrow{width:18px}
+h1 .word{display:inline-block;opacity:0;transform:translateY(60%) rotate(4deg);animation:wordUp .9s cubic-bezier(.2,.8,.2,1) forwards}
+.form-row button .rip{position:absolute;border-radius:50%;background:#ffffff70;transform:scale(0);animation:ripple .7s ease-out forwards;pointer-events:none}
+@keyframes marquee{to{transform:translateX(-50%)}}@keyframes pulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.5);opacity:0}}@keyframes dash{to{background-position:32px 0}}@keyframes wordUp{to{opacity:1;transform:none}}@keyframes ripple{to{transform:scale(4);opacity:0}}
+@keyframes enter{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}@keyframes float{0%,100%{translate:0 0}50%{translate:0 -13px}}@keyframes spin{to{rotate:360deg}}@keyframes shine{0%{background-position:0% center}100%{background-position:200% center}}@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}@keyframes blobDrift{0%{transform:translate(0,0) scale(.9)}100%{transform:translate(90px,-55px) scale(1.18)}}@keyframes buttonShine{0%,55%{left:-35%}85%,100%{left:130%}}
+@media(max-width:980px){main{grid-template-columns:1fr;max-width:760px;gap:45px;padding-top:35px}.left{max-width:650px}.right{max-width:700px;width:100%;margin:auto}h1{font-size:clamp(52px,8vw,76px)}.stage{padding:30px 24px 45px}.f1{right:0}.f2{left:-5px}}
+@media(max-width:560px){header{height:72px;padding:0 19px}.brand{font-size:22px}.logo{width:35px;height:35px}.status{font-size:10px;padding:8px 10px;gap:6px}main{padding:30px 20px 53px;gap:44px}.kicker{font-size:9px;letter-spacing:1px;padding:8px 11px}h1{font-size:clamp(43px,12vw,59px);letter-spacing:-2.7px;margin:21px 0 17px}.lead{font-size:14px;line-height:1.8}.form-row{display:grid;grid-template-columns:1fr}.form-row input,.form-row button{height:52px;width:100%}.perks{gap:11px 15px;margin-top:23px}.perk{font-size:10px}.perk i{width:26px;height:26px}.stage{padding:32px 6px 43px}.preview-shell{padding:6px;border-radius:15px;transform:none}.preview{border-radius:10px}.ring{width:105%}.float{padding:8px 10px;gap:7px;border-radius:12px}.float .ico{width:29px;height:29px;border-radius:9px}.ico svg{width:17px}.float b{font-size:9px}.float small{font-size:8px;margin-top:2px}.f1{top:0;right:-5px}.f2{left:-5px;bottom:16px}.f3{right:0;bottom:-8px}.f3 .ico{width:25px;height:25px}.orbit-icon{width:34px;height:34px;border-radius:11px}.orbit-icon svg{width:18px}.o1{top:18%;left:-4%}.o2{right:-3%;top:29%}.o3{left:0;bottom:21%}.bottom{padding:17px 20px 22px;display:block;line-height:1.9}.social-note{margin-top:5px}}
+@media(max-width:1100px){.menu-btn{display:block}
+.nav{position:absolute;top:calc(100% + 6px);left:20px;right:20px;flex-direction:column;gap:2px;padding:12px;border-radius:22px;background:linear-gradient(150deg,#2a1840f5,#170d27f5);border-color:#ffffff22;box-shadow:0 30px 70px #000a,0 0 50px #a56bff1f;opacity:0;visibility:hidden;transform:translateY(-12px) scale(.98);transform-origin:top right;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),visibility .3s}
+.nav.open{opacity:1;visibility:visible;transform:none}.nav a{font-size:15px;padding:14px 16px;border-radius:14px;display:flex;justify-content:space-between;align-items:center}.nav a:not(.nav-cta):after{content:"→";color:#a88bd0;transition:transform .25s}.nav a:hover:after{transform:translateX(4px)}
+.nav .nav-cta{display:block;text-align:center;margin-top:8px;color:#fff;font-weight:700;background:linear-gradient(110deg,#8b4de8,#c06bdf,#f087d5);box-shadow:0 9px 28px #a14ee944}.nav .nav-cta:hover{background:linear-gradient(110deg,#8b4de8,#c06bdf,#f087d5);filter:brightness(1.08)}
+header{position:relative}.modules{grid-template-columns:repeat(2,1fr)}.values{grid-template-columns:repeat(2,1fr)}.foot-grid{grid-template-columns:1fr 1fr 1fr}.foot-about{grid-column:1/-1}}
+@media(max-width:860px){.section{padding:72px 24px}.split,.vm{grid-template-columns:1fr;gap:40px}.why{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr;gap:36px}.steps:before{display:none}.cta{margin:10px 20px 72px;padding:48px 24px}}
+@media(max-width:560px){.nav{left:12px;right:12px}.menu-btn{width:40px;height:40px;border-radius:12px}.menu-btn span{left:10px}.menu-btn span:nth-child(1){top:13px}.menu-btn span:nth-child(2){top:19px}.menu-btn span:nth-child(3){top:25px}.menu-btn[aria-expanded="true"] span:nth-child(1),.menu-btn[aria-expanded="true"] span:nth-child(3){top:19px}.head-right{gap:8px}.section{padding:60px 20px}.sec-head{margin-bottom:38px}.sec-head h2,.split h2{letter-spacing:-1.4px}.sec-head p,.split p{font-size:14px}.modules,.why,.values{grid-template-columns:1fr}.stats{gap:12px}.stat{padding:22px 18px}.stat b{font-size:34px}.stat:nth-child(2),.stat:nth-child(4){translate:none}.vm-card{padding:32px 24px}.vm-card h3{font-size:22px}.faq details{padding:0 18px}.faq summary{font-size:15px}.foot-grid{grid-template-columns:1fr 1fr;padding:48px 20px 30px;gap:28px}}
+@media(max-width:440px){.status{display:none}.brand{font-size:21px}}
+.brand-img img{height:38px;width:auto;display:block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.brand-img:hover img{transform:scale(1.04)}.brand-img .logo-light{display:none}[data-theme=light] .brand-img .logo-dark{display:none}[data-theme=light] .brand-img .logo-light{display:block}
+@media(max-width:440px){.brand-img img{height:30px}}
+@media(max-width:360px){h1{font-size:38px;letter-spacing:-2px}.foot-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+/* Responsive refinements */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{overflow-x:clip}main{min-height:calc(100svh - 154px)}
+.cta{width:calc(100% - 68px)}.bottom{width:calc(100% - 68px);padding-inline:0}.contact-line{overflow-wrap:anywhere}
+@media(max-width:1100px){.nav{left:auto;right:34px;width:min(380px,calc(100% - 40px));max-height:calc(100svh - 110px);overflow-y:auto;overscroll-behavior:contain}}
+@media(max-width:860px){.cta{width:calc(100% - 48px);margin:10px auto 72px}.form-row input{font-size:16px}.vm-card{padding:36px 30px}}
+@media(max-width:860px) and (min-width:561px){header{padding:0 24px}.nav{right:24px}main{padding-left:24px;padding-right:24px}.foot-grid{padding:56px 24px 34px}.bottom{width:calc(100% - 48px)}}
+@media(max-width:560px){.nav{left:12px;right:12px;width:auto}.cta{width:calc(100% - 32px);padding:40px 20px;border-radius:24px}.cta:after{border-radius:23px}.bottom{width:calc(100% - 40px);padding:17px 0 22px}.to-top{width:46px;height:46px;right:16px;bottom:16px}.vm-card{padding:32px 24px}.why-card{padding:30px 24px}.why-card .num{font-size:38px;right:20px}.module{padding:24px 20px}.value{padding:22px 20px}.stat span{font-size:12px}}
+@media(max-width:360px){.section{padding:52px 16px}.sec-head h2,.split h2{font-size:30px}.vm-card,.why-card{padding:26px 18px}.faq details{padding:0 14px}.faq summary{font-size:14px}.cta{padding:34px 16px}.cta h2{font-size:28px}main{padding-left:16px;padding-right:16px}header{padding:0 16px}.foot-grid{padding:40px 16px 26px}.bottom{width:calc(100% - 32px)}}
+@media(max-height:500px) and (orientation:landscape){main{min-height:0}}
+@media(hover:none){.glass:hover{transform:none;box-shadow:none;border-color:#ffffff1c}.glass:hover:before{opacity:0}.glass:hover .ic{transform:none;box-shadow:none}.form-row button:hover,.socials a:hover,.to-top:hover{transform:none}}
+@media(max-width:560px){.reveal[data-anim=left]{transform:translateX(-36px)}.reveal[data-anim=right]{transform:translateX(36px)}.reveal[data-anim].in{transform:none}}
+/* Header polish: floating glass bar on scroll, sliding nav highlight, demo CTA */
+.topbar{height:86px}.topbar.scrolled{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+header{transition:height .35s cubic-bezier(.2,.8,.2,1),max-width .35s,margin .35s,background .35s,border-color .35s,box-shadow .35s,border-radius .35s;border:1px solid transparent}
+.topbar.scrolled header{height:66px;max-width:min(1260px,calc(100% - 32px));margin-top:10px;border-radius:22px;border-color:#ffffff1c;background:linear-gradient(120deg,#1d1030e6,#140a24e6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 18px 45px #0007,0 0 40px #a56bff14,inset 0 1px 0 #ffffff12}
+.topbar.scrolled header:after{content:"";position:absolute;bottom:-1px;left:18%;right:18%;height:1px;background:linear-gradient(90deg,transparent,#c69aff,#f087d5,transparent);opacity:.8}
+a.brand{color:inherit;text-decoration:none}.brand .logo{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}.brand:hover .logo{transform:rotate(-10deg) scale(1.07);box-shadow:0 0 42px #c06bdf88}
+@media(min-width:1101px){.nav{position:relative;isolation:isolate}.nav a{position:relative}}.nav a.active{color:#fff}
+.nav-ind{position:absolute;z-index:-1;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:linear-gradient(110deg,#8b4de84d,#f087d538);border:1px solid #c69aff3d;box-shadow:0 0 18px #a56bff2e;opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .3s;pointer-events:none}
+@media(min-width:1101px){.nav a:hover{background:none}}
+.head-cta{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 18px;border-radius:999px;background:linear-gradient(110deg,#8b4de8,#c06bdf,#f087d5);color:#fff;text-decoration:none;font:700 13px "DM Sans";white-space:nowrap;box-shadow:0 8px 26px #a14ee955;transition:transform .25s,box-shadow .25s}.head-cta:before{content:"";position:absolute;z-index:-1;top:-80%;left:-35%;width:25%;height:260%;background:#ffffff55;transform:rotate(25deg);animation:buttonShine 4s ease-in-out infinite}.head-cta:hover{transform:translateY(-2px);box-shadow:0 12px 32px #a14ee977}.head-cta span{transition:transform .25s}.head-cta:hover span{transform:translate(2px,-2px)}
+@media(max-width:1280px) and (min-width:1101px){.status{display:none}}
+@media(max-width:1180px) and (min-width:1101px){.nav a{padding:8px 11px}}
+.nav .ni,.nav .nl small,.nav-head,.nav-foot{display:none}
+@media(max-width:1100px){.nav-ind{display:none}.topbar.scrolled header{max-width:calc(100% - 24px)}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px;width:min(420px,calc(100% - 24px));border-radius:26px;background:radial-gradient(ellipse at 0% 0%,#8b4de840,transparent 55%),radial-gradient(ellipse at 100% 100%,#f087d52e,transparent 55%),linear-gradient(160deg,#25143cf7,#140b23f7);box-shadow:0 30px 80px #000c,0 0 60px #a56bff26,inset 0 1px 0 #ffffff14}
+.nav:after{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,#c69aff,#f087d5,transparent)}
+.nav-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:2px 4px 8px}.nav-head small{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:#a88bd0}.nav-live{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:#d9c6f2;padding:5px 10px;border-radius:99px;border:1px solid #ffffff1c;background:#ffffff0a}.nav-live i{width:6px;height:6px;border-radius:50%;background:#70f2b0;box-shadow:0 0 8px #70f2b0;animation:blink 1.7s infinite}
+.nav>a:not(.nav-cta){position:relative;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:14px;border:1px solid #ffffff12;background:#ffffff07;border-radius:18px;font-size:14px;font-weight:600;color:#f1e6ff;transition:background .25s,border-color .25s,transform .25s}
+.nav>a:not(.nav-cta):after{content:"↗";position:absolute;top:12px;right:13px;font-size:13px;color:#8e75b3;transition:transform .25s,color .25s}.nav>a:not(.nav-cta):hover:after{transform:translate(2px,-2px);color:#f087d5}
+.nav>a:not(.nav-cta):hover{background:#ffffff0f;border-color:#c69aff38}.nav>a:active{transform:scale(.97)}
+.nav .ni{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#a56bff3d,#ef8eea21);border:1px solid #c69aff33;color:#e3ccff;transition:.3s}.nav .ni svg{width:18px}
+.nav .nl small{display:block;margin-top:3px;font-size:11px;font-weight:400;color:#a99ab9}
+.nav a.active{background:linear-gradient(140deg,#8b4de838,#f087d522)!important;border-color:#c69aff55!important;box-shadow:0 10px 26px #a14ee926}.nav a.active .ni{background:linear-gradient(140deg,#8b4de8,#f087d5);color:#fff;border-color:transparent;box-shadow:0 6px 18px #c06bdf66}.nav a.active:after{color:#f087d5}
+.nav .nav-cta{grid-column:1/-1;margin-top:6px;padding:15px 16px;border-radius:16px;font-size:15px;position:relative;overflow:hidden;isolation:isolate}.nav .nav-cta:before{content:"";position:absolute;z-index:-1;top:-80%;left:-35%;width:25%;height:260%;background:#ffffff55;transform:rotate(25deg);animation:buttonShine 4s ease-in-out infinite}
+.nav-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;padding:14px 4px 2px;border-top:1px solid #ffffff12}.nav .nav-foot a{padding:0;font-size:12px;color:#bcb0ce;display:inline-flex;border-radius:0}.nav .nav-foot a:after{content:none}.nav .nav-foot a:hover{background:none;color:#fff}
+.nav-soc{display:flex;gap:8px}.nav .nav-soc a{width:32px;height:32px;border-radius:10px;justify-content:center;align-items:center;border:1px solid #ffffff1c;background:#ffffff08;color:#d8b5ff}.nav .nav-soc a:hover{background:linear-gradient(135deg,#8b4de8,#f087d5);border-color:transparent;color:#fff}.nav-soc svg{width:15px}
+.nav.open>*{animation:navIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+.nav-overlay{background:#080312b3;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
+@media(max-width:560px){.nav{left:10px;right:10px;width:auto;padding:14px;gap:8px}.nav>a:not(.nav-cta){padding:13px}.nav .ni{width:34px;height:34px;border-radius:11px}}
+@media(max-width:340px){.nav{grid-template-columns:1fr}.nav>a:not(.nav-cta){flex-direction:row;align-items:center}}
+@keyframes navIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media(max-width:860px) and (min-width:561px){.status{display:none}}
+@media(max-width:560px){.topbar{height:72px}.topbar.scrolled header{height:60px;margin-top:8px;max-width:calc(100% - 16px);border-radius:18px}.head-cta{display:none}}
+@media(prefers-reduced-motion:reduce){.reveal,.reveal[data-anim]{opacity:1;transform:none;filter:none}h1 .word{opacity:1;transform:none}.cursor-glow{display:none}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+/* Testimonial card */
+.quote{margin:0;display:flex;gap:16px;align-items:center;padding:20px 22px;background:radial-gradient(ellipse at 0% 0%,#8b4de82e,transparent 60%),linear-gradient(150deg,#ffffff10,#ffffff04)}.quote .qi{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8b4de8,#c06bdf);color:#fff;font-size:20px;line-height:1;box-shadow:0 8px 20px #a14ee955}.quote blockquote{margin:0;font-size:14px;font-weight:500;line-height:1.65;color:#eadcf9}.quote figcaption{margin-top:6px;font-size:12px;color:#a99ab9}
+[data-theme=light] .quote{background:radial-gradient(ellipse at 0% 0%,#c9a6ff40,transparent 60%),linear-gradient(150deg,#ffffffe0,#faf5ffb3)}[data-theme=light] .quote blockquote{color:#1d1030}[data-theme=light] .quote figcaption{color:#6b5e80}
+/* Theme toggle */
+:root{color-scheme:dark}
+.theme-btn{position:relative;flex:none;width:80px;height:42px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border:1px solid #ffffff26;border-radius:999px;background:#ffffff0d;cursor:pointer;backdrop-filter:blur(14px);transition:background .25s,border-color .25s}.theme-btn:hover{background:#ffffff18;border-color:#c69aff66}
+.theme-btn .knob{position:absolute;top:4px;left:4px;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#8b4de8,#f087d5);box-shadow:0 4px 14px #a14ee966;transform:translateX(38px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.theme-btn svg{position:relative;z-index:1;width:16px;height:16px;transition:color .3s,transform .4s}.theme-btn .sun{color:#a99ab9}.theme-btn .moon{color:#fff}.theme-btn:hover .sun{transform:rotate(25deg)}
+[data-theme=light] .theme-btn .knob{transform:none}[data-theme=light] .theme-btn .sun{color:#fff}[data-theme=light] .theme-btn .moon{color:#8a7d9e}
+@media(max-width:560px){.theme-btn{width:70px;height:38px;padding:0 10px}.theme-btn .knob{width:28px;height:28px;transform:translateX(32px)}[data-theme=light] .theme-btn .knob{transform:none}}
+/* ===== Light theme ===== */
+[data-theme=light]{color-scheme:light;--bg:#f7f3fd;--white:#1d1030;--muted:#5b4e70;--line:#1d10301a}
+[data-theme=light] body{background:#f7f3fd;color:#1d1030}
+[data-theme=light] body:before{background:radial-gradient(ellipse at 12% 14%,#c9a6ff55,transparent 38%),radial-gradient(ellipse at 90% 20%,#f5b3e855,transparent 33%),radial-gradient(ellipse at 55% 100%,#d8ccff80,transparent 45%),#f7f3fd}
+[data-theme=light] #stars{opacity:.45}[data-theme=light] .blob{opacity:.13}
+[data-theme=light] .cursor-glow{background:radial-gradient(circle,#a56bff1f,#ed8cff0d 40%,transparent 68%)}
+[data-theme=light] .brand em{color:#9b5cf0}
+[data-theme=light] .status{border-color:#1d10301c;background:#ffffffa6;color:#4a3d60}
+[data-theme=light] .kicker{border-color:#8b4de833;background:linear-gradient(100deg,#8d4be514,#e86dd00f);color:#7c3aed}[data-theme=light] .kicker .star{color:#c026d3}
+[data-theme=light] h1 .line2,[data-theme=light] .grad{background-image:linear-gradient(100deg,#7c3aed 0%,#a855f7 45%,#db2777 90%)}
+[data-theme=light] .lead,[data-theme=light] .sec-head p,[data-theme=light] .split p,[data-theme=light] .contact-intro>p,[data-theme=light] .vm-card p,[data-theme=light] .faq details p,[data-theme=light] .cta p{color:#5b4e70}
+[data-theme=light] .lead strong{color:#1d1030}
+[data-theme=light] .form-row input{border-color:#1d103024;background:#ffffffc7;color:#1d1030}[data-theme=light] .form-row input::placeholder{color:#8a7d9e}[data-theme=light] .form-row input:focus{border-color:#a56bff;background:#fff;box-shadow:0 0 0 4px #a56bff26}
+[data-theme=light] .form-row button,[data-theme=light] .demo-btn,[data-theme=light] .head-cta{box-shadow:0 9px 26px #a14ee933}
+[data-theme=light] .form-note{color:#7a6d8e}[data-theme=light] .form-note svg{color:#8b4de8}
+[data-theme=light] .perk{color:#4a3d60}[data-theme=light] .perk i{border-color:#8b4de833;background:#a56bff14;color:#7c3aed}
+[data-theme=light] .ring,[data-theme=light] .ring:before,[data-theme=light] .ring:after{border-color:#8b4de82e}
+[data-theme=light] .preview-shell{border-color:#ffffffcc;background:linear-gradient(135deg,#ffffffcc,#ffffff66);box-shadow:0 40px 90px #4b2a7a2e,0 0 0 1px #8b4de814,0 0 70px #a56bff1f}[data-theme=light] .preview{box-shadow:0 14px 40px #4b2a7a22}
+[data-theme=light] .float{border-color:#1d103014;background:linear-gradient(140deg,#fffffff2,#f8f2ffeb);box-shadow:0 18px 40px #4b2a7a24}[data-theme=light] .float small{color:#7a6d8e}
+[data-theme=light] .float .ico,[data-theme=light] .ic,[data-theme=light] .info .ic{background:linear-gradient(140deg,#a56bff26,#ef8eea1f);border-color:#8b4de826;color:#7c3aed}
+[data-theme=light] .orbit-icon{border-color:#8b4de82e;background:#ffffffd9;color:#7c3aed;box-shadow:0 10px 30px #4b2a7a1f}
+[data-theme=light] .bottom{border-top-color:#1d103014;color:#7a6d8e}[data-theme=light] .bottom strong{color:#7c3aed}
+[data-theme=light] .toast{border-color:#1d10301a;background:#fff;color:#1d1030;box-shadow:0 15px 45px #4b2a7a33}
+/* Light: header & nav */
+[data-theme=light] .nav{border-color:#1d103014;background:#ffffffa6}
+[data-theme=light] .nav a{color:#4a3d60}[data-theme=light] .nav a:hover,[data-theme=light] .nav a.active{color:#1d1030}
+[data-theme=light] .nav a.nav-cta,[data-theme=light] .nav a.nav-cta:hover{color:#fff}
+[data-theme=light] .nav-ind{background:linear-gradient(110deg,#8b4de826,#f087d51f);border-color:#8b4de833;box-shadow:0 0 18px #a56bff1f}
+[data-theme=light] .menu-btn,[data-theme=light] .theme-btn{border-color:#1d103021;background:#ffffffb3;color:#1d1030}
+[data-theme=light] .menu-btn:hover,[data-theme=light] .theme-btn:hover{background:#fff;border-color:#a56bff66}
+[data-theme=light] .menu-btn span{background:#1d1030}
+[data-theme=light] .topbar.scrolled header{border-color:#1d103014;background:linear-gradient(120deg,#ffffffe0,#faf5ffe0);box-shadow:0 18px 45px #4b2a7a1f,0 0 40px #a56bff12,inset 0 1px 0 #fff}
+[data-theme=light] .nav-overlay{background:#2a1a4a40}
+@media(max-width:1100px){
+[data-theme=light] .nav{background:radial-gradient(ellipse at 0% 0%,#c9a6ff40,transparent 55%),radial-gradient(ellipse at 100% 100%,#f5b3e840,transparent 55%),linear-gradient(160deg,#fffffffa,#f8f2fffa);border-color:#1d10301a;box-shadow:0 30px 80px #4b2a7a33,0 0 60px #a56bff1a,inset 0 1px 0 #fff}
+[data-theme=light] .nav-head small{color:#8b6cc0}[data-theme=light] .nav-live{color:#4a3d60;border-color:#1d10301a;background:#ffffffb3}
+[data-theme=light] .nav>a:not(.nav-cta){border-color:#1d103012;background:#ffffffa6;color:#1d1030}[data-theme=light] .nav>a:not(.nav-cta):hover{background:#fff;border-color:#8b4de833}
+[data-theme=light] .nav .nl small{color:#7a6d8e}
+[data-theme=light] .nav .ni{background:linear-gradient(140deg,#a56bff26,#ef8eea1f);border-color:#8b4de826;color:#7c3aed}[data-theme=light] .nav a.active .ni{background:linear-gradient(140deg,#8b4de8,#f087d5);border-color:transparent;color:#fff}
+[data-theme=light] .nav-foot{border-top-color:#1d103014}[data-theme=light] .nav .nav-foot a{color:#5b4e70}[data-theme=light] .nav .nav-foot a:hover{color:#1d1030}
+[data-theme=light] .nav .nav-soc a{border-color:#1d10301a;background:#ffffffb3;color:#7c3aed}[data-theme=light] .nav .nav-soc a:hover{background:linear-gradient(135deg,#8b4de8,#f087d5);border-color:transparent;color:#fff}}
+/* Light: sections */
+[data-theme=light] .glass{border-color:#1d103012;background:linear-gradient(150deg,#ffffffd9,#ffffff8c);box-shadow:0 10px 30px #4b2a7a0f}
+[data-theme=light] .glass:hover{border-color:#a56bff59;box-shadow:0 22px 50px #4b2a7a24,0 0 40px #a56bff1a}
+[data-theme=light] .glass:before{background:radial-gradient(380px circle at var(--mx) var(--my),#b982ff1f,transparent 45%)}
+[data-theme=light] .glass:hover .ic{background:linear-gradient(140deg,#a56bff40,#ef8eea33);box-shadow:0 10px 26px #a56bff40}
+@media(hover:none){[data-theme=light] .glass:hover{border-color:#1d103012;box-shadow:0 10px 30px #4b2a7a0f}}
+[data-theme=light] .about-list li{color:#4a3d60}[data-theme=light] .about-list li i{background:#a56bff1f;color:#7c3aed}
+[data-theme=light] .stat span,[data-theme=light] .value span,[data-theme=light] .module p,[data-theme=light] .why-card p,[data-theme=light] .step p{color:#6b5e80}
+[data-theme=light] .vm-card .tag{color:#7c3aed}
+[data-theme=light] .why-card .num{color:#1d10300f}[data-theme=light] .why-card:hover .num{color:#8b4de833}
+[data-theme=light] .step .dot{color:#fff;box-shadow:0 0 0 8px #f7f3fd,0 0 34px #a56bff4d}
+[data-theme=light] .steps:before{background:repeating-linear-gradient(90deg,#8b4de866 0 8px,transparent 8px 16px);background-size:32px 2px}
+[data-theme=light] .faq details{border-color:#1d103014;background:#ffffffa6}[data-theme=light] .faq details[open]{border-color:#a56bff59;background:#fff}[data-theme=light] .faq summary:after{background:#a56bff1f;color:#7c3aed}
+[data-theme=light] .marquee{border-color:#1d103012;background:#ffffff73}[data-theme=light] .marquee-track span{color:#4a3d60}[data-theme=light] .marquee-track span:nth-child(even){color:transparent;-webkit-text-stroke:1px #8b4de899}[data-theme=light] .marquee-track span i{color:#c026d3}
+[data-theme=light] .cta{border-color:#1d103014}[data-theme=light] .cta:after{background:radial-gradient(ellipse at 20% 0%,#c9a6ff66,transparent 55%),radial-gradient(ellipse at 90% 100%,#f5b3e855,transparent 50%),#fdfbff}
+/* Light: contact & form */
+[data-theme=light] .contact:before{background:#a56bff2e}[data-theme=light] .contact:after{background:#f087d526}
+[data-theme=light] .info small{color:#8b4de8}[data-theme=light] .info b{color:#1d1030}[data-theme=light] .info span{color:#6b5e80}[data-theme=light] .info .go{color:#8b4de8}
+[data-theme=light] .info .live{color:#0f9f5c}[data-theme=light] .info .live:before{background:#16b36a;box-shadow:0 0 8px #16b36a88}
+[data-theme=light] .wa{background:#25d3661a;border-color:#25d36655;color:#0f8a4f!important}
+[data-theme=light] .info:after{background:linear-gradient(100deg,transparent,#ffffffb3,transparent)}
+[data-theme=light] .demo-card{border-color:#1d103014;background:radial-gradient(ellipse at 100% 0%,#f5b3e840,transparent 50%),radial-gradient(ellipse at 0% 100%,#c9a6ff40,transparent 55%),linear-gradient(150deg,#ffffffeb,#ffffffb3);box-shadow:0 30px 80px #4b2a7a24,inset 0 1px 0 #fff}
+[data-theme=light] .demo-card:focus-within{box-shadow:0 30px 90px #4b2a7a2e,0 0 70px #a56bff26,inset 0 1px 0 #fff}
+[data-theme=light] .chip{background:#a56bff1f;border-color:#8b4de833;color:#6d28d9}[data-theme=light] .free{color:#5b4e70}[data-theme=light] .free svg{color:#16a36a}
+[data-theme=light] .demo-card .sub{color:#6b5e80;border-bottom-color:#1d103014}
+[data-theme=light] .fprog{color:#6b5e80}[data-theme=light] .fbar{background:#1d103012}[data-theme=light] .fprog.full span{color:#0f9f5c}
+[data-theme=light] .field label{color:#3a2d50}[data-theme=light] .field:focus-within label{color:#9333ea}
+[data-theme=light] .input>svg{color:#9a88b8}[data-theme=light] .input:focus-within>svg{color:#7c3aed}[data-theme=light] .input .caret{color:#8b4de8}
+[data-theme=light] .input input,[data-theme=light] .input select,[data-theme=light] .input textarea{border-color:#1d10301f;background-color:#ffffffcc;color:#1d1030}
+[data-theme=light] .input input::placeholder,[data-theme=light] .input textarea::placeholder{color:#9a8fae}
+[data-theme=light] .input input:focus,[data-theme=light] .input select:focus,[data-theme=light] .input textarea:focus{border-color:#a56bff;background-color:#fff;box-shadow:0 0 0 4px #a56bff24}
+[data-theme=light] .input select option{background:#fff;color:#1d1030}[data-theme=light] .input select:invalid{color:#9a8fae}
+[data-theme=light] .input input:not(:placeholder-shown):valid{border-color:#16a36a55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a36a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E")}
+[data-theme=light] .trust{color:#6b5e80}[data-theme=light] .trust svg{color:#8b4de8}
+/* Light: footer */
+[data-theme=light] .site-footer{background:radial-gradient(ellipse 55% 70% at 50% 0%,#c9a6ff33,transparent 70%),radial-gradient(ellipse 40% 60% at 100% 100%,#f5b3e833,transparent 70%),linear-gradient(#ffffff00,#efe7fb)}
+[data-theme=light] .foot-about p{color:#5b4e70}
+[data-theme=light] .foot-badge{border-color:#8b4de833;background:#a56bff14;color:#6d28d9}
+[data-theme=light] .socials a{border-color:#1d10301a;background:#ffffffb3;color:#7c3aed}[data-theme=light] .socials a:hover{background:linear-gradient(135deg,#8b4de8,#f087d5);border-color:transparent;color:#fff}
+[data-theme=light] .foot-col h4{color:#1d1030}[data-theme=light] .foot-col a,[data-theme=light] .foot-col span{color:#5b4e70}[data-theme=light] .foot-col a:hover{color:#7c3aed}
+[data-theme=light] .contact-line svg{border-color:#8b4de82e;background:#a56bff14;color:#7c3aed}[data-theme=light] a.contact-line:hover svg{background:linear-gradient(135deg,#8b4de8,#f087d5);border-color:transparent;color:#fff}
+[data-theme=light] .foot-word{background:linear-gradient(180deg,#8b4de82e,#8b4de800 80%);-webkit-background-clip:text;background-clip:text}
+[data-theme=light] .to-top{background:#ffffffe6;color:#1d1030;box-shadow:0 12px 30px #4b2a7a2e}[data-theme=light] .to-top .ring-p circle:first-child{stroke:#1d10301a}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1160680486943456');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1160680486943456&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
+<canvas id="stars" aria-hidden="true"></canvas><div class="blob a"></div><div class="blob b"></div>
+<div class="topbar" id="topbar"><header>
+ <a class="brand brand-img" href="#" aria-label="Anvayo home"><img class="logo-dark" src="logo/Anvayo-04.png" alt="Anvayo"><img class="logo-light" src="logo/Anvayo-03.png" alt="Anvayo"></a>
+ <nav class="nav" id="nav" aria-label="Main"><span class="nav-ind" aria-hidden="true"></span>
+  <div class="nav-head"><small>Explore Anvayo</small><span class="nav-live"><i></i> Launching soon</span></div>
+  <a href="#about" style="--i:1"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></span><span class="nl">About<small>Our story</small></span></a>
+  <a href="#vision" style="--i:2"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="nl">Vision &amp; Mission<small>Where we're headed</small></span></a>
+  <a href="#modules" style="--i:3"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span class="nl">Modules<small>Everything in one place</small></span></a>
+  <a href="#why" style="--i:4"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></span><span class="nl">Why Anvayo<small>What sets us apart</small></span></a>
+  <a href="#faq" style="--i:5"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17v.01"/></svg></span><span class="nl">FAQ<small>Quick answers</small></span></a>
+  <a href="#contact" style="--i:6"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></svg></span><span class="nl">Contact<small>Book a demo</small></span></a>
+  <a class="nav-cta" href="#contact" style="--i:7">Book a demo ↗</a>
+  <div class="nav-foot" style="--i:8"><a href="mailto:neel@anvayo.org">neel@anvayo.org</a><div class="nav-soc">
+   <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+   <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+   <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+  </div></div>
+ </nav>
+ <div class="head-right">
+  <div class="status"><span class="status-dot"></span> Something brilliant is brewing</div>
+  <a class="head-cta" href="#contact">Book a demo <span aria-hidden="true">↗</span></a>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light mode" title="Toggle light / dark mode"><span class="knob" aria-hidden="true"></span><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></button>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+ </div>
+</header></div>
+<div class="nav-overlay" id="navOverlay"></div>
+<main>
+ <section class="left">
+  <div class="kicker"><span class="star">✳</span> A new chapter in education</div>
+  <h1><span class="word" style="animation-delay:.15s">Big</span> <span class="word" style="animation-delay:.23s">things</span> <span class="word" style="animation-delay:.31s">are</span><br><span class="word" style="animation-delay:.39s">coming</span> <span class="word" style="animation-delay:.47s">to</span> <span class="line2">your school.</span></h1>
+  <p class="lead">Meet a smarter way to run your campus. <strong>Anvayo School ERP</strong> brings administration, teachers, parents and students together in one beautifully connected experience.</p>
+  <div class="perks">
+   <div class="perk"><i>✦</i> One connected platform</div><div class="perk"><i>⌁</i> Effortless school days</div><div class="perk"><i>↗</i> Ready to scale</div>
+  </div>
+ </section>
+ <section class="right" aria-label="Anvayo School ERP product preview">
+  <div class="stage">
+   <div class="ring"></div>
+   <div class="orbit-icon o1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="M6 10v5l6 3 6-3v-5"/></svg></div>
+   <div class="orbit-icon o2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
+   <div class="orbit-icon o3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5 12 3l8 2.5V19l-8-2.5L4 19V5.5Z"/><path d="M12 3v13.5"/></svg></div>
+   <div class="preview-shell"><img class="preview" src="images/Cheerful%20Parent%20and%20Child%20School%20Duo.png" alt="A cheerful parent and child heading to school"></div>
+   <div class="float f1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5l8-2 8 2v14l-8-2-8 2Z"/><path d="M8 8h8M8 12h5"/></svg></span><span><b>One connected campus</b><small>Everything in one place</small></span></div>
+   <div class="float f2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.5 3.2-7 8-7s7.5 2.5 8 7"/></svg></span><span><b>Made for your whole community</b><small>Admins · Teachers · Parents</small></span></div>
+   <div class="float f3"><span class="ico">✦</span><span><b>Simple. Smart. Connected.</b></span></div>
+  </div>
+ </section>
+</main>
+
+<!-- Marquee -->
+<div class="marquee reveal" data-anim="fade" aria-hidden="true"><div class="marquee-track" id="marquee"><span>Admissions <i>✦</i></span><span>Attendance <i>✦</i></span><span>Fees &amp; Finance <i>✦</i></span><span>Exams &amp; Results <i>✦</i></span><span>Timetable <i>✦</i></span><span>Communication <i>✦</i></span><span>Transport <i>✦</i></span><span>Parent Portal <i>✦</i></span><span>Reports &amp; Insights <i>✦</i></span></div></div>
+
+<!-- About us -->
+<section class="section" id="about">
+ <div class="split">
+  <div class="reveal" data-anim="left">
+   <div class="kicker"><span class="star">✳</span> About us</div>
+   <h2>Built by people who <span class="grad">understand schools.</span></h2>
+   <p>Anvayo — from the Sanskrit for <em>connection</em> — was born from a simple observation: schools run on people, yet most school software runs on paperwork. Registers, spreadsheets, WhatsApp groups and disconnected apps leave staff juggling instead of teaching.</p>
+   <p>We're building one calm, connected platform where administrators, teachers, parents and students share the same real-time picture of school life.</p>
+   <ul class="about-list">
+    <li><i>✓</i> Designed alongside principals, teachers and school accountants</li>
+    <li><i>✓</i> Cloud-first, secure and accessible on any device</li>
+    <li><i>✓</i> Made for schools of every size — from a single campus to a group of institutions</li>
+   </ul>
+  </div>
+  <div class="stats">
+   <div class="stat glass reveal" data-anim="zoom"><b class="grad" data-count="15" data-suffix="+">15+</b><span>Integrated modules in one platform</span></div>
+   <div class="stat glass reveal" data-anim="zoom"><b class="grad" data-count="4">4</b><span>Dedicated portals for admin, teachers, parents &amp; students</span></div>
+   <div class="stat glass reveal" data-anim="zoom"><b class="grad" data-count="24" data-suffix="/7">24/7</b><span>Secure cloud access from anywhere</span></div>
+   <div class="stat glass reveal" data-anim="zoom"><b class="grad" data-count="1">1</b><span>Single source of truth for your entire campus</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- Vision & mission -->
+<section class="section" id="vision">
+ <div class="sec-head reveal">
+  <div class="kicker"><span class="star">✳</span> Vision &amp; Mission</div>
+  <h2>Where we're headed, and <span class="grad">why it matters.</span></h2>
+  <p>Technology should give time back to educators — not take it away.</p>
+ </div>
+ <div class="vm">
+  <article class="vm-card glass reveal" data-anim="left">
+   <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+   <span class="tag">Our vision</span>
+   <h3>A world where every school runs effortlessly, so every child gets more attention.</h3>
+   <p>We imagine campuses where administration happens quietly in the background, teachers spend their energy in the classroom, and parents feel genuinely connected to their child's learning journey.</p>
+  </article>
+  <article class="vm-card glass alt reveal" data-anim="right">
+   <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+   <span class="tag">Our mission</span>
+   <h3>To simplify school management with one connected, intuitive and affordable platform.</h3>
+   <p>We bring admissions, academics, fees, communication and operations together — removing repetitive work, reducing errors and giving leaders clear, real-time insight to make better decisions.</p>
+  </article>
+ </div>
+ <div class="values">
+  <div class="value glass reveal" data-anim="zoom"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/></svg></span><b>Trust</b><span>Student data is protected with care and transparency.</span></div>
+  <div class="value glass reveal" data-anim="zoom"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg></span><b>Simplicity</b><span>Powerful features that anyone can learn in minutes.</span></div>
+  <div class="value glass reveal" data-anim="zoom"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M15.5 14.2c3 .2 5 2 5.5 5.3"/></svg></span><b>Community</b><span>Every stakeholder connected in one shared space.</span></div>
+  <div class="value glass reveal" data-anim="zoom"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/></svg></span><b>Growth</b><span>We evolve continuously with your school's needs.</span></div>
+ </div>
+</section>
+
+<!-- Modules -->
+<section class="section" id="modules">
+ <div class="sec-head reveal">
+  <div class="kicker"><span class="star">✳</span> Everything in one place</div>
+  <h2>Every corner of campus, <span class="grad">beautifully connected.</span></h2>
+  <p>From the first enquiry to the final report card — Anvayo covers the full school lifecycle.</p>
+ </div>
+ <div class="modules">
+  <div class="module glass reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.5 3.2-7 8-7s7.5 2.5 8 7"/><path d="M19 3v4M17 5h4"/></svg></span><h3>Admissions</h3><p>Online enquiries, applications and student onboarding without the paper trail.</p></div>
+  <div class="module glass reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg></span><h3>Attendance</h3><p>One-tap daily attendance with instant absence alerts to parents.</p></div>
+  <div class="module glass reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span><h3>Fees &amp; Finance</h3><p>Fee structures, online payments, receipts, reminders and dues tracking.</p></div>
+  <div class="module glass reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><h3>Exams &amp; Results</h3><p>Exam scheduling, marks entry, grading and printable report cards.</p></div>
+  <div class="module glass reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Timetable</h3><p>Clash-free class and teacher schedules with easy substitutions.</p></div>
+  <div class="module glass reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><h3>Communication</h3><p>Notices, circulars, SMS and app notifications to the right audience.</p></div>
+  <div class="module glass reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8.5" cy="14.5" r=".8"/><circle cx="15.5" cy="14.5" r=".8"/></svg></span><h3>Transport</h3><p>Routes, stops, vehicle details and student pickup management.</p></div>
+  <div class="module glass reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v18h18"/><path d="M7 15v2M11 10v7M15 13v4M19 7v10"/></svg></span><h3>Reports &amp; Insights</h3><p>Live dashboards that turn everyday school data into clear decisions.</p></div>
+ </div>
+</section>
+
+<!-- Why choose us -->
+<section class="section" id="why">
+ <div class="sec-head reveal">
+  <div class="kicker"><span class="star">✳</span> Why choose Anvayo</div>
+  <h2>More than software — <span class="grad">a partner for your school.</span></h2>
+  <p>Here's what makes Anvayo different from the clunky systems schools are used to.</p>
+ </div>
+ <div class="why">
+  <div class="why-card glass reveal" data-anim="flip"><span class="num">01</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg></span><h3>Beautifully simple</h3><p>A clean, modern interface your staff will actually enjoy using — minimal training required.</p></div>
+  <div class="why-card glass reveal" data-anim="flip"><span class="num">02</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Secure by design</h3><p>Role-based access, encrypted data and regular backups keep student information safe.</p></div>
+  <div class="why-card glass reveal" data-anim="flip"><span class="num">03</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><h3>Works on any device</h3><p>Desktop, tablet or phone — access everything from the office, classroom or home.</p></div>
+  <div class="why-card glass reveal" data-anim="flip"><span class="num">04</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5l8-2 8 2v14l-8-2-8 2Z"/><path d="M8 8h8M8 12h5"/></svg></span><h3>All-in-one platform</h3><p>No more stitching together separate apps. One login, one database, one connected campus.</p></div>
+  <div class="why-card glass reveal" data-anim="flip"><span class="num">05</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span><h3>Real human support</h3><p>Guided onboarding, data migration help and a support team that responds quickly.</p></div>
+  <div class="why-card glass reveal" data-anim="flip"><span class="num">06</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>Grows with you</h3><p>Flexible, affordable plans that scale from one campus to an entire group of schools.</p></div>
+ </div>
+</section>
+
+<!-- How it works -->
+<section class="section">
+ <div class="sec-head reveal">
+  <div class="kicker"><span class="star">✳</span> Getting started</div>
+  <h2>Up and running in <span class="grad">three easy steps.</span></h2>
+ </div>
+ <div class="steps">
+  <div class="step reveal" data-anim="zoom"><div class="dot">1</div><h3>Book a demo</h3><p>Tell us about your school and see Anvayo tailored to your workflows.</p></div>
+  <div class="step reveal" data-anim="zoom"><div class="dot">2</div><h3>We set it up</h3><p>Our team configures your school and migrates your existing data for you.</p></div>
+  <div class="step reveal" data-anim="zoom"><div class="dot">3</div><h3>Go live</h3><p>Staff, parents and students log in and your campus is connected from day one.</p></div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+ <div class="sec-head reveal">
+  <div class="kicker"><span class="star">✳</span> FAQ</div>
+  <h2>Questions? <span class="grad">We've got answers.</span></h2>
+ </div>
+ <div class="faq">
+  <details open class="reveal"><summary>When will Anvayo School ERP launch?</summary><p>We're putting the finishing touches on the platform now. Book a demo and you'll be among the first schools invited to onboard.</p></details>
+  <details class="reveal"><summary>Is Anvayo suitable for small schools?</summary><p>Absolutely. Anvayo is designed to work just as well for a single small school as for a multi-campus group, with plans that scale to your size.</p></details>
+  <details class="reveal"><summary>Can we migrate our existing student data?</summary><p>Yes. Our onboarding team helps you import student records, staff details and fee data from spreadsheets or your current system.</p></details>
+  <details class="reveal"><summary>Will parents get a mobile app?</summary><p>Yes — parents and students get their own portal to view attendance, homework, results, fees and school announcements from their phone.</p></details>
+  <details class="reveal"><summary>How is our school's data kept safe?</summary><p>Data is stored securely in the cloud with encryption, role-based permissions and regular backups, so only the right people see the right information.</p></details>
+ </div>
+</section>
+
+<!-- CTA -->
+<!-- Contact / demo request -->
+<section class="section" id="contact">
+ <div class="contact">
+  <div class="contact-intro reveal" data-anim="left">
+   <div class="kicker"><span class="star">✳</span> Get in touch</div>
+   <h2>Schedule a personalised <span class="grad">product demo.</span></h2>
+   <p>Our education specialists will walk you through a live demonstration tailored to your school's board, curriculum and student strength.</p>
+   <div class="info-list">
+    <a class="info glass" href="mailto:neel@anvayo.org"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>Direct inquiries</small><b>neel@anvayo.org</b><span>Direct line • Instant reply</span></div><span class="go" aria-hidden="true">→</span></a>
+    <div class="info glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></span><div><small>Direct helpline</small><b><a href="tel:+919227231711" style="color:inherit;text-decoration:none">+91 92272 31711</a></b><a class="wa" href="https://wa.me/919227231711" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6L3 21Z"/></svg>Chat on WhatsApp</a></div></div>
+    <div class="info glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Headquarters</small><b>First Floor A6, Shabri Kutir Bunglows</b><span>Sarkari Vasahat Road, Vastrapur, Ahmedabad, Gujarat</span></div></div>
+    <div class="info glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Operating hours</small><b>Mon – Sat: 9:00 AM – 7:00 PM IST</b><span class="live">Specialists available • Avg response &lt; 15 mins</span></div></div>
+    <figure class="quote glass"><span class="qi" aria-hidden="true">❝</span><div><blockquote>“The Anvayo team configured and launched our entire 1,800-student campus in 72 hours.”</blockquote><figcaption>Delhi Public School • Administration Trustee</figcaption></div></figure>
+   </div>
+  </div>
+  <div class="demo-card reveal" data-anim="right">
+   <div class="demo-top"><span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>Founding-school slot</span><span class="free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Free setup &amp; training</span></div>
+   <h3>Request a school walkthrough</h3>
+   <p class="sub">A one-on-one session customised for your school's board, faculty and student strength.</p>
+   <div class="fprog" id="fProg"><div class="fbar"><i id="fFill"></i></div><span id="fText">0 of 5 required fields</span></div>
+   <form class="demo-form" id="demoForm">
+    <div class="field"><label for="dName">Your full name <i>*</i></label><div class="input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="dName" type="text" placeholder="Dr. Rajesh Sharma" autocomplete="name" required></div></div>
+    <div class="field"><label for="dEmail">Official email <i>*</i></label><div class="input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg><input id="dEmail" type="email" placeholder="principal@yourschool.edu" autocomplete="email" required></div></div>
+    <div class="field"><label for="dPhone">Phone / WhatsApp <i>*</i></label><div class="input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><input id="dPhone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required></div></div>
+    <div class="field"><label for="dSchool">School / institution <i>*</i></label><div class="input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5"/></svg><input id="dSchool" type="text" placeholder="e.g. St. Xavier's International" autocomplete="organization" required></div></div>
+    <div class="field full"><label for="dSize">Approximate number of students <i>*</i></label><div class="input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg><select id="dSize" required><option value="" disabled selected>Select student enrolment bracket</option><option>Under 300</option><option>300 – 1,000</option><option>1,000 – 3,000</option><option>3,000+ / multi-campus group</option></select><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div></div>
+    <div class="field full"><label for="dNeeds">Current challenges or modules needed</label><div class="input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></svg><textarea id="dNeeds" placeholder="Tell us about your campus goals (e.g. fee collection queues, biometric attendance, report cards, bus GPS)…"></textarea></div></div>
+    <input id="dWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <button class="demo-btn" type="submit"><span class="spin" aria-hidden="true"></span><span class="lbl">Schedule live walkthrough</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg></button>
+    <div class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg>Encrypted &amp; secure</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Zero spam</span><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>Sample logins included</span></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+
+<!-- Footer -->
+<footer class="site-footer">
+ <div class="foot-grid">
+  <div class="foot-about reveal" data-anim="left">
+   <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linejoin="round"><path d="M2.5 9.5 12 4l9.5 5.5L12 15 2.5 9.5Z"/><path d="M5.5 12v4.2L12 20l6.5-3.8V12M12 15v5"/><path d="M12 1v2M5 3l1.4 1.4M19 3l-1.4 1.4"/></svg></span> anvayo<em>.</em></div>
+   <p>One connected platform for administrators, teachers, parents and students. Simple. Smart. Connected.</p>
+   <div class="socials">
+    <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+    <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+    <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
+   </div>
+   <a class="foot-badge" href="#contact" style="text-decoration:none"><i></i> Early access is open</a>
+  </div>
+  <div class="foot-col reveal"><h4>Product</h4><a href="#modules">Modules</a><a href="#why">Why Anvayo</a><a href="#contact">Book a demo</a><a href="#faq">FAQ</a></div>
+  <div class="foot-col reveal"><h4>Company</h4><a href="#about">About us</a><a href="#vision">Vision &amp; Mission</a><a href="#">Careers</a><a href="#">Partners</a></div>
+  <div class="foot-col reveal"><h4>Legal</h4><a href="privacy-policy.html">Privacy policy</a><a href="terms-and-conditions.html">Terms of service</a><a href="privacy-policy.html#security">Data security</a></div>
+  <div class="foot-col reveal"><h4>Get in touch</h4>
+   <a class="contact-line" href="mailto:neel@anvayo.org"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>neel@anvayo.org</a>
+   <a class="contact-line" href="tel:+919227231711"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>+91 92272 31711</a>
+   <span class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Vastrapur, Ahmedabad, Gujarat</span>
+  </div>
+ </div>
+ <div class="bottom reveal" data-anim="fade"><span>© <span id="year"></span> <strong>Anvayo School ERP</strong>. All rights reserved.</span><span class="social-note"><span></span> Better tools. Brighter school days.</span></div>
+ <div class="foot-word" aria-hidden="true">anvayo</div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top"><svg class="ring-p" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="#ffffff1a" stroke-width="2"/><circle id="topRing" cx="26" cy="26" r="24" fill="none" stroke="url(#tg)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"/><defs><linearGradient id="tg"><stop offset="0" stop-color="#8b4de8"/><stop offset="1" stop-color="#f087d5"/></linearGradient></defs></svg><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+// Light / dark theme: saved choice wins, otherwise follow the system setting.
+const themeBtn=document.getElementById('themeBtn'),themeMeta=document.querySelector('meta[name=theme-color]');let starRGB='222,193,255';
+function applyTheme(t){document.documentElement.dataset.theme=t;themeMeta.content=t==='light'?'#f7f3fd':'#160b2b';starRGB=t==='light'?'139,77,232':'222,193,255';themeBtn.setAttribute('aria-label',t==='light'?'Switch to dark mode':'Switch to light mode')}
+applyTheme(document.documentElement.dataset.theme||'dark');
+themeBtn.addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';applyTheme(t);try{localStorage.setItem('theme',t)}catch(e){}});
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',e=>{let saved;try{saved=localStorage.getItem('theme')}catch(_){}if(!saved)applyTheme(e.matches?'light':'dark')});
+// Lightweight animated starfield background.
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let w,h,dots=[];
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';dots=Array.from({length:Math.min(110,Math.floor(innerWidth/12))},()=>({x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.4+.3)*devicePixelRatio,a:Math.random()*.55+.15,s:(Math.random()*.18+.04)*devicePixelRatio}))}
+function draw(){ctx.clearRect(0,0,w,h);for(const p of dots){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(${starRGB},${p.a})`;ctx.fill();p.y-=p.s;if(p.y<0){p.y=h;p.x=Math.random()*w}}requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+const toast=document.getElementById('toast');let timer;
+// Demo form: live completion bar, then a loading -> success state on submit.
+const demoForm=document.getElementById('demoForm'),demoBtn=demoForm.querySelector('.demo-btn'),demoLbl=demoBtn.querySelector('.lbl'),reqFields=[...demoForm.querySelectorAll('[required]')];
+function updateProg(){const n=reqFields.filter(f=>f.checkValidity()).length;document.getElementById('fFill').style.width=n/reqFields.length*100+'%';document.getElementById('fText').textContent=n===reqFields.length?'All set — ready to send ✓':`${n} of ${reqFields.length} required fields`;document.getElementById('fProg').classList.toggle('full',n===reqFields.length)}
+demoForm.addEventListener('input',updateProg);demoForm.addEventListener('change',updateProg);
+// Demo requests are emailed by send-demo.php on this server (recipient is set inside that file).
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),5000)}
+demoForm.addEventListener('submit',async e=>{
+ e.preventDefault();if(demoBtn.classList.contains('loading'))return;
+ const v=id=>document.getElementById(id).value.trim();
+ const data={name:v('dName'),email:v('dEmail'),phone:v('dPhone'),school:v('dSchool'),size:v('dSize'),needs:v('dNeeds'),website:v('dWebsite')};
+ demoBtn.classList.add('loading');
+ const ctrl=new AbortController(),stop=setTimeout(()=>ctrl.abort(),20000);
+ try{
+  const res=await fetch('send-demo.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctrl.signal});
+  const out=await res.json().catch(()=>({}));
+  if(!res.ok||!out.success)throw new Error(out.message||'Request failed');
+  // Meta Pixel lead; guarded so an ad blocker can't turn a sent request into an error message.
+  if(window.fbq)fbq('track','Lead');
+  demoBtn.classList.remove('loading');demoBtn.classList.add('done');demoLbl.textContent='Request received!';
+  showToast('Thanks! Our team will reach out shortly to schedule your walkthrough.');
+  demoForm.reset();updateProg();
+  setTimeout(()=>{demoBtn.classList.remove('done');demoLbl.textContent='Schedule live walkthrough'},2600);
+ }catch(err){
+  demoBtn.classList.remove('loading');
+  showToast('Sorry, we couldn\'t send your request. Please try again or email neel@anvayo.org.');
+ }finally{clearTimeout(stop)}
+});
+// Mobile menu toggle.
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('nav'),overlay=document.getElementById('navOverlay'),topbar=document.getElementById('topbar');
+function setMenu(open){nav.classList.toggle('open',open);overlay.classList.toggle('show',open);document.body.classList.toggle('menu-open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu')}
+menuBtn.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+overlay.addEventListener('click',()=>setMenu(false));
+// Sliding nav highlight that follows hover and the section currently in view.
+const navLinks=[...nav.querySelectorAll(':scope>a:not(.nav-cta)')],navInd=nav.querySelector('.nav-ind');let activeLink;
+function moveInd(a){if(!a||innerWidth<=1100){navInd.style.opacity=0;return}navInd.style.opacity=1;navInd.style.width=a.offsetWidth+'px';navInd.style.transform=`translateX(${a.offsetLeft}px)`}
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;activeLink=navLinks.find(l=>l.getAttribute('href')==='#'+e.target.id);navLinks.forEach(l=>l.classList.toggle('active',l===activeLink));moveInd(activeLink)}),{rootMargin:'-45% 0px -50% 0px'});
+[document.querySelector('main'),...navLinks.map(l=>document.querySelector(l.getAttribute('href')))].forEach(s=>s&&spy.observe(s));
+navLinks.forEach(l=>l.addEventListener('mouseenter',()=>moveInd(l)));nav.addEventListener('mouseleave',()=>moveInd(activeLink));addEventListener('resize',()=>moveInd(activeLink));
+document.querySelector('header .brand').addEventListener('click',e=>{e.preventDefault();setMenu(false);scrollTo({top:0,behavior:'smooth'})});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+matchMedia('(min-width:1101px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
+// Solid header background once the page scrolls.
+// Also drives the progress bar and back-to-top ring.
+const progress=document.getElementById('progress'),toTop=document.getElementById('toTop'),topRing=document.getElementById('topRing');
+const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.min(scrollY/max,1):0;topbar.classList.toggle('scrolled',scrollY>10);progress.style.transform=`scaleX(${p})`;topRing.style.strokeDashoffset=150.8*(1-p);toTop.classList.toggle('show',scrollY>600)};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+// Duplicate marquee items so the -50% loop is seamless on wide screens.
+const marquee=document.getElementById('marquee');marquee.innerHTML+=marquee.innerHTML;
+// Animate sections in as they scroll into view, staggering siblings within the same group.
+const io=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>{
+ const group=[...el.parentElement.children].filter(c=>c.classList.contains('reveal'));
+ el.style.transitionDelay=Math.min(group.indexOf(el),6)*90+'ms';io.observe(el);
+ const done=e=>{if(e.target===el&&el.classList.contains('in')){el.classList.remove('reveal','in');el.removeAttribute('data-anim');el.style.transitionDelay='';el.removeEventListener('transitionend',done)}};
+ el.addEventListener('transitionend',done);
+});
+</script>
+</body></html>
