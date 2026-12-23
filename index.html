@@ -79,7 +79,7 @@ body.menu-open{overflow:hidden}
 .input input::placeholder,.input textarea::placeholder{color:#8e809e}.input input:focus,.input select:focus,.input textarea:focus{border-color:#bc8aff;background:#ffffff10;box-shadow:0 0 0 4px #a56bff20}.input:focus-within>svg{color:#d8b5ff}
 .demo-btn{grid-column:1/-1;position:relative;isolation:isolate;overflow:hidden;height:56px;border:0;border-radius:15px;background:linear-gradient(110deg,#8b4de8,#c06bdf,#f087d5);color:#fff;font:700 15px "DM Sans";cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 34px #a14ee955;transition:transform .25s,box-shadow .25s}.demo-btn:before{content:"";position:absolute;z-index:-1;top:-80%;left:-35%;width:25%;height:260%;background:#ffffff55;transform:rotate(25deg);animation:buttonShine 4s ease-in-out infinite}.demo-btn:hover{transform:translateY(-3px);box-shadow:0 16px 40px #a14ee977}.demo-btn svg{width:17px}
 .trust{grid-column:1/-1;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:#a99ab9}.trust span{display:inline-flex;align-items:center;gap:6px}.trust svg{width:14px;color:#c69aff}
-/* Contact effects */
+/* Contact effects */ 
 .contact{position:relative}.contact:before,.contact:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 14s ease-in-out infinite alternate}.contact:before{width:380px;height:380px;right:4%;top:-40px;background:#8b4de845}.contact:after{width:300px;height:300px;right:30%;bottom:-60px;background:#f087d530;animation-delay:-7s}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.12)}100%{transform:translate(30px,-20px) scale(.95)}}
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -328,6 +328,88 @@ a.brand{color:inherit;text-decoration:none}.brand .logo{transition:transform .45
 [data-theme=light] .b-meta{color:#7a6d8e}
 [data-theme=light] .b-page.front{box-shadow:0 40px 90px #4b2a7a4d,0 0 60px #a56bff26}[data-theme=light] .b-page.back{box-shadow:0 30px 70px #4b2a7a33}
 [data-theme=light] .b-badge{border-color:#1d103014;background:linear-gradient(140deg,#fffffff2,#f8f2ffeb);color:#6b5e80;box-shadow:0 18px 40px #4b2a7a24}[data-theme=light] .b-badge b{color:#1d1030}
+/* Download the app section */
+.app-dl{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center}
+.app-dl h2{font:800 clamp(34px,3.8vw,52px)/1.08 Manrope,sans-serif;letter-spacing:-2.2px;margin:20px 0 16px}
+.app-copy>p{color:#bcb0ce;font-size:16px;line-height:1.85;margin:0 0 24px;max-width:560px}
+.app-roles{margin:0 0 26px}.app-roles small{display:block;margin-bottom:10px;font:700 11px Manrope,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#a99ab9}
+.app-roles div{display:flex;flex-wrap:wrap;gap:8px}.app-roles span{padding:8px 13px;border:1px solid #c69aff38;border-radius:11px;background:#a56bff14;color:#ecdcff;font:600 13px "DM Sans",sans-serif}
+.app-feats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 30px}
+.app-feat{padding:18px 16px}.app-feat .ic{width:38px;height:38px;border-radius:12px}.app-feat .ic svg{width:19px;height:19px}
+.app-feat b{display:block;margin:14px 0 5px;font:700 14px Manrope,sans-serif;color:#f5eaff}.app-feat span{color:#a99ab9;font-size:12.5px;line-height:1.6}
+.app-stores{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.app-stores .store-btn{min-width:190px}
+.app-note{display:flex;align-items:center;gap:8px;margin-top:14px;color:#8f81a3;font-size:12px}.app-note i{width:7px;height:7px;border-radius:50%;background:#70f2b0;box-shadow:0 0 0 4px #70f2b01b}
+.app-visual{position:relative;display:grid;place-items:center;padding:30px 0;min-height:600px}
+.app-visual:before{content:"";position:absolute;width:82%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#a56bff47,#ed8cff17 45%,transparent 70%);filter:blur(10px)}
+.app-visual .orbit{position:absolute;width:min(520px,96%);aspect-ratio:1;border:1px dashed #d7a8ff2e;border-radius:50%;animation:spin 40s linear infinite}
+.app-shot{position:relative;z-index:1;width:min(340px,82%);aspect-ratio:664/1060;border-radius:32px;overflow:hidden;border:1px solid #ffffff26;box-shadow:0 50px 100px #000b,0 0 60px #a56bff33;transform:rotate(-3deg);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.app-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.app-visual:hover .app-shot{transform:rotate(0) translateY(-6px)}
+[data-theme=light] .app-shot{border-color:#ffffffcc;box-shadow:0 50px 100px #4b2a7a55,0 0 60px #a56bff26}
+.app-float{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid #ffffff21;border-radius:16px;background:linear-gradient(140deg,#2a1745f2,#1d1030eb);box-shadow:0 18px 40px #0007;backdrop-filter:blur(12px);font-size:11px;color:#bba9d6;animation:float 5s ease-in-out infinite}
+.app-float b{display:block;color:#fff;font:700 12.5px Manrope,sans-serif}
+.app-float .ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(140deg,#8b4de8,#f087d5);color:#fff}.app-float .ico svg{width:16px;height:16px}
+.app-float.a1{left:-3%;top:11%}
+@media(max-width:980px){.app-dl{grid-template-columns:1fr;gap:20px}.app-visual{order:2;min-height:0}.app-feats{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.app-feats{grid-template-columns:1fr}.app-feat{display:flex;gap:14px;align-items:flex-start}.app-feat b{margin-top:0}}
+@media(max-width:560px){.app-dl h2{letter-spacing:-1.4px}.app-copy>p{font-size:14px}.app-stores .store-btn{flex:1;min-width:0;justify-content:center}.app-shot{width:78%;border-radius:26px}.app-float{padding:9px 11px}.app-float.a1{left:-3%;top:8%}}
+@media(max-width:400px){.app-stores{flex-direction:column;align-items:stretch}.app-float{display:none}}
+[data-theme=light] .app-copy>p,[data-theme=light] .app-feat span{color:#5b4e70}[data-theme=light] .app-feat b{color:#1d1030}
+[data-theme=light] .app-roles small,[data-theme=light] .app-note{color:#7a6d8e}
+[data-theme=light] .app-roles span{border-color:#8b4de833;background:#ffffffb3;color:#4a3d60}
+[data-theme=light] .app-visual .orbit{border-color:#8b4de82e}
+[data-theme=light] .app-float{border-color:#1d103014;background:linear-gradient(140deg,#fffffff2,#f8f2ffeb);color:#6b5e80;box-shadow:0 18px 40px #4b2a7a24}[data-theme=light] .app-float b{color:#1d1030}
+/* App launch popup */
+.launch-overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000;display:flex;padding:16px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#070212c2;-webkit-tap-highlight-color:transparent;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.launch-overlay[hidden]{display:none}
+@media(hover:hover) and (pointer:fine){.launch-overlay{background:#07021299;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}}
+.launch-overlay.show{opacity:1;visibility:visible;transition:opacity .45s ease}
+body.pop-open{overflow:hidden}
+.launch-card{position:relative;isolation:isolate;flex:none;width:100%;max-width:470px;margin:auto;padding:46px 36px 28px;text-align:center;border:1px solid #ffffff26;border-radius:30px;background:radial-gradient(ellipse 80% 55% at 50% 0%,#8b4de85c,transparent 70%),radial-gradient(ellipse 60% 50% at 100% 100%,#f087d52e,transparent 70%),linear-gradient(170deg,#24113d,#150a26);box-shadow:0 40px 120px #000c,0 0 0 1px #c69aff1a,0 0 80px #a56bff33;transform:translateY(34px) scale(.94);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.25,1.15),opacity .45s ease}
+.launch-card:focus{outline:none}
+.launch-overlay.show .launch-card{transform:none;opacity:1}
+.launch-card:before{content:"";position:absolute;left:12%;right:12%;top:0;height:2px;background:linear-gradient(90deg,transparent,#d8b5ff,#f087d5,transparent);opacity:.9}
+.launch-spark{position:absolute;z-index:-1;border-radius:50%;background:#f0c8ff;opacity:0;animation:sparkUp 5s ease-in infinite;pointer-events:none}
+.launch-spark.s1{left:14%;bottom:18%;width:5px;height:5px}.launch-spark.s2{left:82%;bottom:30%;width:4px;height:4px;animation-delay:1.2s}.launch-spark.s3{left:30%;bottom:8%;width:3px;height:3px;animation-delay:2.4s}.launch-spark.s4{left:68%;bottom:12%;width:6px;height:6px;animation-delay:3.3s;background:#ffb3ea}.launch-spark.s5{left:50%;bottom:22%;width:3px;height:3px;animation-delay:4.1s}
+@keyframes sparkUp{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-260px) scale(1.2);opacity:0}}
+.launch-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border:1px solid #ffffff24;border-radius:50%;background:#ffffff0d;color:#e8d9f7;display:grid;place-items:center;cursor:pointer;transition:transform .3s,background .3s,border-color .3s}
+.launch-close:hover{transform:rotate(90deg);background:#ffffff1c;border-color:#c69aff66}
+.launch-close:focus-visible,.launch-later:focus-visible,.store-btn:focus-visible{outline:2px solid #d8b5ff;outline-offset:3px}
+.launch-close svg{width:16px;height:16px}
+.launch-icon{position:relative;width:88px;height:88px;margin:0 auto 22px}
+.launch-icon img{position:relative;z-index:1;width:100%;height:100%;border-radius:24px;box-shadow:0 14px 34px #a14ee966}
+.launch-icon:before,.launch-icon:after{content:"";position:absolute;inset:0;border-radius:26px;border:2px solid #d8b5ff;opacity:0;animation:iconRing 2.6s ease-out infinite}
+.launch-icon:after{animation-delay:1.3s}
+@keyframes iconRing{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+.launch-live{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid #70f2b040;border-radius:99px;background:#70f2b012;color:#a9f7cf;font:700 11px Manrope,sans-serif;letter-spacing:1.4px;text-transform:uppercase}
+.launch-live i{width:7px;height:7px;border-radius:50%;background:#70f2b0;box-shadow:0 0 0 0 #70f2b080;animation:ping 2s infinite}
+.launch-card h2{margin:16px 0 12px;font:800 clamp(28px,6vw,38px)/1.1 Manrope,sans-serif;letter-spacing:-1.6px;color:#fff}
+.launch-card h2 .grad{display:inline-block}
+.launch-card>p{margin:0 auto 26px;max-width:370px;color:#bcb0ce;font-size:15px;line-height:1.75}
+.store-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.store-btn{display:flex;align-items:center;gap:12px;touch-action:manipulation;min-height:60px;padding:10px 16px;border:1px solid #ffffff2e;border-radius:16px;background:linear-gradient(160deg,#0b0613,#000);color:#fff;text-decoration:none;text-align:left;box-shadow:0 10px 26px #0007;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.store-btn:hover{transform:translateY(-3px);border-color:#c69aff99;box-shadow:0 16px 34px #0009,0 0 24px #a56bff4d}
+.store-btn svg{flex:none;width:26px;height:26px}
+.store-btn span{display:flex;flex-direction:column;line-height:1.15}
+.store-btn small{font:600 10px "DM Sans",sans-serif;letter-spacing:.4px;text-transform:uppercase;color:#d9d2e3}
+.store-btn b{font:700 17px Manrope,sans-serif;letter-spacing:-.3px}
+.launch-later{margin-top:18px;border:0;background:none;color:#a99ab9;font:500 13px "DM Sans",sans-serif;cursor:pointer;padding:6px 10px;border-radius:8px;transition:color .25s}
+.launch-later:hover{color:#fff}
+.launch-reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.launch-overlay.show .launch-reveal{opacity:1;transform:none}
+.launch-overlay.show .launch-reveal{transition-delay:var(--d,0s)}
+@media(max-width:480px){.launch-card{padding:40px 20px 22px;border-radius:24px}.store-row{grid-template-columns:1fr}.store-btn{justify-content:center}.launch-icon{width:76px;height:76px;margin-bottom:18px}.launch-card>p{font-size:14px}}
+@media(max-height:680px){.launch-card{padding-top:34px;padding-bottom:16px}.launch-icon{width:62px;height:62px;margin-bottom:14px}.launch-icon img{border-radius:18px}.launch-card h2{margin:12px 0 8px;font-size:26px}.launch-card>p{margin-bottom:18px;font-size:13.5px;line-height:1.6}.store-btn{min-height:52px;padding:8px 14px}.store-row{gap:10px}.launch-later{margin-top:8px}}
+@media(max-height:480px){.launch-icon,.launch-spark{display:none}.launch-card{max-width:560px;padding-top:26px}.launch-card h2{font-size:24px}.store-row{grid-template-columns:1fr 1fr}}
+@media(hover:none){.store-btn:hover,.launch-close:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.launch-card,.launch-reveal{transition:opacity .2s ease;transform:none}.launch-spark,.launch-icon:before,.launch-icon:after{display:none}}
+[data-theme=light] .launch-overlay{background:#2a174566}
+[data-theme=light] .launch-card{border-color:#ffffffcc;background:radial-gradient(ellipse 80% 55% at 50% 0%,#c9a6ff66,transparent 70%),radial-gradient(ellipse 60% 50% at 100% 100%,#f5b3e855,transparent 70%),linear-gradient(170deg,#ffffff,#f7f1ff);box-shadow:0 40px 110px #2a17454d,0 0 0 1px #8b4de81a}
+[data-theme=light] .launch-card h2{color:#1d1030}[data-theme=light] .launch-card>p{color:#5b4e70}
+[data-theme=light] .launch-close{border-color:#1d10301f;background:#ffffffb3;color:#4a3d60}[data-theme=light] .launch-close:hover{background:#fff;border-color:#a56bff}
+[data-theme=light] .launch-live{border-color:#10b98140;background:#10b98112;color:#047857}[data-theme=light] .launch-live i{background:#10b981}
+[data-theme=light] .launch-later{color:#6b5e80}[data-theme=light] .launch-later:hover{color:#1d1030}
+[data-theme=light] .launch-spark{background:#a56bff}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -537,6 +619,32 @@ src="https://www.facebook.com/tr?id=1160680486943456&ev=PageView&noscript=1"/></
  </div>
 </section>
 
+<!-- Download the app -->
+<section class="section" id="app">
+ <div class="app-dl">
+  <div class="app-visual reveal" data-anim="left">
+   <div class="orbit"></div>
+   <div class="app-shot"><img src="images/unnamed.webp" alt="Anvayo app welcome screen: Your Child's Academic Journey, Simplified!" width="664" height="1440" loading="lazy" decoding="async"></div>
+   <div class="app-float a1" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Fee paid</b>PDF receipt sent</span></div>
+  </div>
+  <div class="app-copy reveal" data-anim="right">
+   <div class="kicker"><span class="star">✳</span> Mobile app</div>
+   <h2>Your entire school.<br><span class="grad">One simple app.</span></h2>
+   <p>Attendance, fees, finances, transport, admissions and parent communication, all connected in one mobile app for everyone in your school.</p>
+   <div class="app-roles"><small>One app · 5 user roles</small><div><span>Management &amp; Admin</span><span>Accounts &amp; Fees</span><span>Teacher</span><span>Parent</span><span>Student</span></div></div>
+   <div class="app-feats">
+    <div class="app-feat glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span><div><b>Pay fees in the app</b><span>Pay online and get an instant PDF receipt.</span></div></div>
+    <div class="app-feat glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg></span><div><b>Attendance in seconds</b><span>Marked on a phone, even without internet.</span></div></div>
+   </div>
+   <div class="app-stores">
+    <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.app.anvayo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z"/><path fill="#00f076" d="M16.8 8.7 5 2c-.5-.3-1-.4-1.4-.2L13.5 12Z"/><path fill="#ffce00" d="m16.8 15.3-3.3-3.3 3.3-3.3 3.9 2.2c1.1.6 1.1 1.6 0 2.2Z"/><path fill="#ff3a44" d="M16.8 15.3 13.5 12 3.6 22.2c.4.2.9.1 1.4-.2Z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+    <a class="store-btn" href="https://apps.apple.com/in/app/id6839567543" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 1.43c0 1.14-.5 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.2-2.98.81-.94 2.15-1.64 3.25-1.68.03.13.06.28.06.43Zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8-1.29-1.82-2.32-4.63-2.32-7.28 0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.67.95 3.6.95.86 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45Z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+   </div>
+   <div class="app-note"><i></i> Available on Android &amp; iOS</div>
+  </div>
+ </div>
+</section>
+
 <!-- FAQ -->
 <section class="section" id="faq">
  <div class="sec-head reveal">
@@ -617,6 +725,22 @@ src="https://www.facebook.com/tr?id=1160680486943456&ev=PageView&noscript=1"/></
 </footer>
 <button class="to-top" id="toTop" type="button" aria-label="Back to top"><svg class="ring-p" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="#ffffff1a" stroke-width="2"/><circle id="topRing" cx="26" cy="26" r="24" fill="none" stroke="url(#tg)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"/><defs><linearGradient id="tg"><stop offset="0" stop-color="#8b4de8"/><stop offset="1" stop-color="#f087d5"/></linearGradient></defs></svg><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- App launch announcement popup (shown once per browser session, 1s after load) -->
+<div class="launch-overlay" id="launchPop" hidden>
+ <div class="launch-card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="launchTitle" aria-describedby="launchText">
+  <span class="launch-spark s1"></span><span class="launch-spark s2"></span><span class="launch-spark s3"></span><span class="launch-spark s4"></span><span class="launch-spark s5"></span>
+  <button class="launch-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="launch-icon launch-reveal" style="--d:.1s"><img src="logo/favicon-192.png" alt="" width="88" height="88" decoding="async"></div>
+  <div class="launch-reveal"><span class="launch-live" style="--d:.18s"><i></i> We're live</span></div>
+  <h2 class="launch-reveal" style="--d:.26s" id="launchTitle">We're Live!<br><span class="grad">Welcome to Anvayo</span></h2>
+  <p class="launch-reveal" style="--d:.34s" id="launchText">Our website is now live! Download the Anvayo mobile application and enjoy a seamless experience anytime, anywhere.</p>
+  <div class="store-row launch-reveal" style="--d:.42s">
+   <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.app.anvayo" target="_blank" rel="noopener" data-store><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z"/><path fill="#00f076" d="M16.8 8.7 5 2c-.5-.3-1-.4-1.4-.2L13.5 12Z"/><path fill="#ffce00" d="m16.8 15.3-3.3-3.3 3.3-3.3 3.9 2.2c1.1.6 1.1 1.6 0 2.2Z"/><path fill="#ff3a44" d="M16.8 15.3 13.5 12 3.6 22.2c.4.2.9.1 1.4-.2Z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+   <a class="store-btn" href="https://apps.apple.com/in/app/id6839567543" target="_blank" rel="noopener" data-store><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 1.43c0 1.14-.5 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.2-2.98.81-.94 2.15-1.64 3.25-1.68.03.13.06.28.06.43Zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8-1.29-1.82-2.32-4.63-2.32-7.28 0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.67.95 3.6.95.86 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45Z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+  </div>
+  <button class="launch-later launch-reveal" style="--d:.5s" type="button" data-close>Maybe later</button>
+ </div>
+</div>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 // Light / dark theme: saved choice wins, otherwise follow the system setting.
@@ -628,7 +752,7 @@ matchMedia('(prefers-color-scheme: light)').addEventListener('change',e=>{let sa
 // Lightweight animated starfield background.
 const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let w,h,dots=[];
 function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';dots=Array.from({length:Math.min(110,Math.floor(innerWidth/12))},()=>({x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.4+.3)*devicePixelRatio,a:Math.random()*.55+.15,s:(Math.random()*.18+.04)*devicePixelRatio}))}
-function draw(){ctx.clearRect(0,0,w,h);for(const p of dots){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(${starRGB},${p.a})`;ctx.fill();p.y-=p.s;if(p.y<0){p.y=h;p.x=Math.random()*w}}requestAnimationFrame(draw)}
+function draw(){if(document.body.classList.contains('pop-open')){requestAnimationFrame(draw);return}ctx.clearRect(0,0,w,h);for(const p of dots){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(${starRGB},${p.a})`;ctx.fill();p.y-=p.s;if(p.y<0){p.y=h;p.x=Math.random()*w}}requestAnimationFrame(draw)}
 addEventListener('resize',resize);resize();draw();
 const toast=document.getElementById('toast');let timer;
 // Demo form: live completion bar, then a loading -> success state on submit.
@@ -689,5 +813,49 @@ document.querySelectorAll('.reveal').forEach(el=>{
  const done=e=>{if(e.target===el&&el.classList.contains('in')){el.classList.remove('reveal','in');el.removeAttribute('data-anim');el.style.transitionDelay='';el.removeEventListener('transitionend',done)}};
  el.addEventListener('transitionend',done);
 });
+// App launch popup: opens 1s after the page loads (at most ~3.5s on slow connections).
+// Shown on each new visit to the home page; skipped when arriving from another page of this site.
+(function(){
+ const pop=document.getElementById('launchPop');if(!pop)return;
+ let fromSite=false;try{fromSite=!!document.referrer&&new URL(document.referrer).host===location.host}catch(e){}
+ if(fromSite)return;
+ const card=pop.querySelector('.launch-card');let lastFocus,isOpen=false,scheduled=false,hideTimer;
+ const focusables=()=>[...card.querySelectorAll('a[href],button')];
+ function onKey(e){
+  if(e.key==='Escape'){e.preventDefault();closePop();return}
+  if(e.key!=='Tab')return;
+  const f=focusables(),first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&(document.activeElement===first||document.activeElement===card)){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ }
+ // Android back button / back gesture closes the popup instead of leaving the site.
+ function onPop(){if(isOpen)closePop('history')}
+ function openPop(){
+  if(isOpen)return;
+  const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return; // don't interrupt someone typing
+  if(document.body.classList.contains('menu-open'))setMenu(false);
+  isOpen=true;clearTimeout(hideTimer);lastFocus=a;pop.hidden=false;
+  try{history.pushState({anvayoPop:1},'')}catch(e){}
+  addEventListener('popstate',onPop);document.addEventListener('keydown',onKey);
+  void pop.offsetWidth; // apply the hidden-state styles first so the fade/slide-in transition runs
+  pop.classList.add('show');document.body.classList.add('pop-open');card.focus({preventScroll:true});
+ }
+ function closePop(how){
+  if(!isOpen)return;isOpen=false;
+  pop.classList.remove('show');document.body.classList.remove('pop-open');
+  document.removeEventListener('keydown',onKey);removeEventListener('popstate',onPop);
+  hideTimer=setTimeout(()=>{pop.hidden=true},500);
+  // Remove the history entry added on open. A store tap may be navigating this same tab
+  // (in-app browsers), so there we only neutralise the entry instead of going back.
+  try{if(history.state&&history.state.anvayoPop){if(how==='store')history.replaceState(null,'');else if(how!=='history')history.back()}}catch(e){}
+  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+ }
+ pop.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closePop()));
+ pop.addEventListener('click',e=>{if(e.target===pop)closePop()});
+ pop.querySelectorAll('[data-store]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>closePop('store'),150)));
+ const schedule=d=>{if(scheduled)return;scheduled=true;setTimeout(openPop,d)};
+ if(document.readyState==='complete')schedule(1000);
+ else{addEventListener('load',()=>schedule(1000),{once:true});setTimeout(()=>schedule(0),3500)}
+})();
 </script>
 </body></html>
