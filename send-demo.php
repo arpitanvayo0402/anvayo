@@ -1,5 +1,6 @@
 <?php
-// Emails "Request a school walkthrough" submissions from index.html.
+// Emails "Request a school walkthrough" submissions from index.html
+// and brochure requests (type "brochure") from brochure-popup.js.
 // Upload this file next to index.html (public_html/send-demo.php).
 
 // ---------- Settings ----------
@@ -46,7 +47,15 @@ $school = $clean('school');
 $size   = $clean('size', 60);
 $needs  = isset($in['needs']) ? mb_substr(trim((string)$in['needs']), 0, 3000) : '';
 
-if ($name === '' || $phone === '' || $school === '' || $size === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+$isBrochure = $clean('type', 20) === 'brochure';
+$location   = $clean('location');
+
+if ($isBrochure) {
+    $digits = preg_replace('/\D/', '', $phone);
+    if ($school === '' || $location === '' || strlen($digits) < 10 || strlen($digits) > 15) {
+        reply(false, 'Please fill in all required fields.', 422);
+    }
+} elseif ($name === '' || $phone === '' || $school === '' || $size === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     reply(false, 'Please fill in all required fields.', 422);
 }
 
@@ -89,7 +98,35 @@ $build = function ($replyTo, $html) use ($FROM, $FROM_NAME, $enc) {
 
 // 1) Notification to the Anvayo team.
 $subject = $enc('New demo request: ' . $school . ' (' . $name . ')');
-list($headers, $body) = $build($encName . ' <' . $email . '>', $html);
+$replyTo = $encName . ' <' . $email . '>';
+
+// Brochure requests get their own email design. No name or email address is collected there.
+if ($isBrochure) {
+    $subject = $enc('New brochure request: ' . $school . ' (' . $location . ')');
+    $replyTo = $FROM;
+    // Indian numbers typed without a country code: 98765 43210 or 098765 43210.
+    $intl = strlen($digits) === 10 ? '91' . $digits : (strlen($digits) === 11 && $digits[0] === '0' ? '91' . substr($digits, 1) : $digits);
+    $line = function ($label, $value) use ($e) {
+        return '<tr><td style="padding:14px 0;border-bottom:1px solid #eee6f8">'
+             . '<div style="font-size:12px;color:#6b5e80;margin-bottom:3px">' . $label . '</div>'
+             . '<div style="font-size:17px;font-weight:bold;color:#1d1030">' . $e($value) . '</div></td></tr>';
+    };
+    $html = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3edfb"><tr><td align="center" style="padding:28px 12px">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:540px;background:#ffffff;border-radius:18px;overflow:hidden;font-family:Arial,sans-serif">'
+        . '<tr><td bgcolor="#7c3aed" style="background:#7c3aed;background-image:linear-gradient(110deg,#6d28d9,#a34fd0,#c94fae);padding:28px;color:#ffffff">'
+        . '<div style="font-size:14px;font-weight:bold">Anvayo School ERP</div>'
+        . '<div style="font-size:25px;font-weight:bold;margin-top:8px">New brochure request</div></td></tr>'
+        . '<tr><td style="padding:14px 28px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+        . $line('School name', $school) . $line('Mobile number', $phone) . $line('Located in', $location) . '</table>'
+        . '<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:24px"><tr>'
+        . '<td bgcolor="#7c3aed" style="border-radius:10px"><a href="tel:+' . $intl . '" style="display:inline-block;padding:13px 24px;color:#ffffff;font-size:15px;font-weight:bold;text-decoration:none">Call school</a></td>'
+        . '<td width="10"></td>'
+        . '<td bgcolor="#15803d" style="border-radius:10px"><a href="https://wa.me/' . $intl . '" style="display:inline-block;padding:13px 24px;color:#ffffff;font-size:15px;font-weight:bold;text-decoration:none">WhatsApp</a></td>'
+        . '</tr></table></td></tr>'
+        . '<tr><td style="background:#faf7fe;padding:16px 28px;font-size:12px;color:#6b5e80">Sent from the brochure form on anvayo.org · ' . (new DateTime('now', new DateTimeZone('Asia/Kolkata')))->format('d M Y, h:i A T') . '</td></tr>'
+        . '</table></td></tr></table>';
+}
+list($headers, $body) = $build($replyTo, $html);
 
 // 2) Confirmation to the person who filled the form, addressed by name.
 $confirmHtml = '<div style="font-family:Arial,sans-serif;color:#1d1030;font-size:15px;line-height:1.6;max-width:560px">'
@@ -156,6 +193,7 @@ if (!sendOne($TO, $subject, $headers, $body, $err)) {
     logError('notification: ' . $err);
     reply(false, 'Mail server error. Please try again.', 500);
 }
+if ($isBrochure) reply(true, 'Sent'); // no email address to send a confirmation to
 // The request already reached the team, so a failed confirmation is only logged.
 if (!sendOne($email, $confirmSubject, $confirmHeaders, $confirmBody, $err)) logError('confirmation to ' . $email . ': ' . $err);
 reply(true, 'Sent');
