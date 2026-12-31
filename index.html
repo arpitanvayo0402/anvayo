@@ -416,6 +416,32 @@ html:has(body.pop-open){overflow:hidden}
 @media(max-width:560px){.stage{padding:8px 0 20px}.stage .preview-shell{max-width:300px}}
 /* Smallest phones: keep the logo and header buttons inside the header. */
 @media(max-width:374px){header,.topbar.scrolled header{padding:0 10px}.head-right{gap:6px}.brand-img img{width:auto;max-width:98px;height:auto}.head-brochure{width:36px;height:36px}.theme-btn{transform:scale(.9);margin:0 -4px}.menu-btn{width:38px}.menu-btn span{left:9px}}
+/* About section: icon rows on the left, four connected cards on the right. */
+.ab{grid-template-columns:1fr 1.04fr}.split.ab>div>p{font-size:17px;line-height:1.75;color:#d3c8e2}.ab strong{color:var(--white)}.ab em{font-style:normal;font-weight:700;color:#d8b5ff}
+.ab .about-list{gap:10px}.ab .about-list li{align-items:center;gap:14px;padding:12px 16px 12px 12px;border:1px solid #ffffff17;border-radius:16px;background:#ffffff08;font-size:14.5px}
+.ab .about-list li i{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,#8b4de8,#d463c4);color:#fff}.about-list li i svg{width:20px;height:20px}
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ab-card{position:relative;min-width:0;padding:26px;border:1px solid #ffffff1f;border-radius:24px;background:linear-gradient(150deg,#ffffff14,#ffffff06);display:flex;flex-direction:column}
+.ab-n{display:block;font:800 54px/1 Manrope,sans-serif;letter-spacing:-.045em}.ab-n .grad{display:inline-block;padding-right:.08em}
+.split .ab-card p{margin:10px 0 0;font-size:15px;line-height:1.55;color:#c4b7d5}
+.ab-mods{grid-column:1/-1;overflow:hidden;border:0;padding:30px;background:radial-gradient(420px 260px at 100% 0,#ff9adf73,transparent 70%),linear-gradient(115deg,#6a2fcb,#9a45d2 55%,#bd46b0);color:#fff;box-shadow:0 24px 54px #7c3fdc4d}
+.ab-top{display:flex;align-items:center;gap:20px}.ab-top .ab-n{font-size:76px;flex:none}.ab-top>span{font:700 19px/1.35 Manrope,sans-serif;max-width:220px}
+.ab-chips{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.ab-chips li{padding:8px 13px;border:1px solid #ffffff4d;border-radius:99px;background:#2d0f5c4d;font-size:13px;font-weight:600}
+.ab-chips li:last-child{border-style:dashed;background:none}
+.ab-list{list-style:none;margin:auto 0 0;padding:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}.ab-list li{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:#f1e6ff}
+.ab-list i{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#a56bff30;color:#e4ccff}.ab-list svg{width:18px;height:18px}
+.ab .about-list li b{display:block;font:700 15.5px/1.4 Manrope,sans-serif;color:#fcf8ff}
+.ab-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:26px}.ab-more{display:inline-flex;align-items:center;gap:7px;min-height:48px;color:#d8b5ff;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.ab-more:hover{text-decoration-thickness:2px}.ab-act a:focus-visible{outline:2px solid #a56bff;outline-offset:4px;border-radius:12px}
+.ab-one{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:24px}.ab-one p{max-width:230px}
+.ab-link{flex:none;width:min(230px,46%);height:auto}.ab-link .w path{stroke:#a56bff4d;stroke-width:2.5}.ab-link .f path{stroke:url(#abG);stroke-width:3;stroke-linecap:round;stroke-dasharray:14 160;animation:abFlow 2.800s linear infinite}.ab-link .d circle{fill:#a56bff}
+@keyframes abFlow{from{stroke-dashoffset:174}to{stroke-dashoffset:0}}
+[data-theme=light] .split.ab>div>p{color:#4a3d60}[data-theme=light] .ab em{color:#7c3aed}[data-theme=light] .ab .about-list li{background:#ffffffb3;border-color:#1d103012}[data-theme=light] .ab .about-list li i{background:linear-gradient(140deg,#8b4de8,#d463c4);color:#fff}
+[data-theme=light] .ab-card:not(.ab-mods){background:#fff;border-color:#1d103012;box-shadow:0 14px 36px #4b2a7a17}[data-theme=light] .ab-card p{color:#5b4e70}
+[data-theme=light] .ab-list li,[data-theme=light] .ab .about-list li b{color:#1d1030}[data-theme=light] .ab-list i{background:#a56bff24;color:#6d28d9}[data-theme=light] .ab-more{color:#6d28d9}
+@media(max-width:1180px) and (min-width:861px){.ab{gap:36px}.ab-card{padding:20px}.ab-top .ab-n{font-size:58px}.ab-top>span{font-size:16px}.ab-n{font-size:44px}.ab-list{grid-template-columns:1fr}}
+@media(max-width:860px){.ab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ab-grid{gap:12px}.ab-card{padding:20px 18px;border-radius:20px}.ab-mods{padding:24px 20px}.ab-n{font-size:42px}.ab-top{gap:16px}.ab-top .ab-n{font-size:58px}.ab-top>span{font-size:16px}.split.ab .ab-card p{font-size:14.5px;line-height:1.5}.ab-chips{margin-top:18px;gap:7px}.ab-chips li{font-size:12px;padding:7px 11px}.ab-list{grid-template-columns:1fr;padding-top:16px}.split.ab p{font-size:15.5px;line-height:1.7}.ab-one{gap:14px}}
+@media(max-width:350px){.ab-grid{grid-template-columns:minmax(0,1fr)}}
 /* Video slider: three clips from /video, 7 seconds each. White text on a dark overlay in both themes. */
 .vs{position:relative;isolation:isolate;overflow:hidden;width:100%;height:clamp(500px,calc(100svh - 86px),1100px);background:#10081f;color:#fff;touch-action:pan-y}
 .vs-slide{position:absolute;inset:0;z-index:0;opacity:0;visibility:hidden}
@@ -556,23 +582,35 @@ src="https://www.facebook.com/tr?id=1160680486943456&ev=PageView&noscript=1"/></
 
 <!-- About us -->
 <section class="section" id="about">
- <div class="split">
+ <div class="split ab">
   <div class="reveal" data-anim="left">
    <div class="kicker"><span class="star">✳</span> About us</div>
    <h2>Built by people who <span class="grad">understand schools.</span></h2>
-   <p>Anvayo — from the Sanskrit for <em>connection</em> — was born from a simple observation: schools run on people, yet most school software runs on paperwork. Registers, spreadsheets, WhatsApp groups and disconnected apps leave staff juggling instead of teaching.</p>
-   <p>We're building one calm, connected platform where administrators, teachers, parents and students share the same real-time picture of school life.</p>
+   <p><strong>Anvayo</strong> means <em>connection</em> in Sanskrit. We replace registers, spreadsheets and scattered apps with one simple platform, so your staff can spend less time on paperwork and more time teaching.</p>
    <ul class="about-list">
-    <li><i>✓</i> Designed alongside principals, teachers and school accountants</li>
-    <li><i>✓</i> Cloud-first, secure and accessible on any device</li>
-    <li><i>✓</i> Made for schools of every size — from a single campus to a group of institutions</li>
+    <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.200a6.500 6.500 0 0 1 3.500 5.800"/></svg></i> <span><b>Made with schools</b>Designed alongside principals, teachers and accountants</span></li>
+    <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.600-3.100 8-7.500 9.500-4.400-1.500-7.500-4.900-7.500-9.500V6Z"/><path d="m8.800 12 2.200 2.200 4.200-4.400"/></svg></i> <span><b>Safe and always available</b>Secure cloud access on any device</span></li>
+    <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5"/></svg></i> <span><b>Fits every school</b>From a single campus to a group of institutions</span></li>
    </ul>
+   <div class="ab-act"><a class="b-btn primary" href="#contact">Book a demo</a><a class="ab-more" href="#modules">See all modules <span aria-hidden="true">→</span></a></div>
   </div>
-  <div class="stats">
-   <div class="stat glass reveal" data-anim="zoom"><b class="grad" data-count="15" data-suffix="+">15+</b><span>Integrated modules in one platform</span></div>
-   <div class="stat glass reveal" data-anim="zoom"><b class="grad" data-count="4">4</b><span>Dedicated portals for admin, teachers, parents &amp; students</span></div>
-   <div class="stat glass reveal" data-anim="zoom"><b class="grad" data-count="24" data-suffix="/7">24/7</b><span>Secure cloud access from anywhere</span></div>
-   <div class="stat glass reveal" data-anim="zoom"><b class="grad" data-count="1">1</b><span>Single source of truth for your entire campus</span></div>
+  <div class="ab-grid">
+   <div class="ab-card ab-mods reveal" data-anim="zoom">
+    <div class="ab-top"><b class="ab-n" data-count="15" data-suffix="+">15+</b><span>Integrated modules in one platform</span></div>
+    <ul class="ab-chips"><li>Admissions</li><li>Attendance</li><li>Fees &amp; Finance</li><li>Exams &amp; Results</li><li>Timetable</li><li>Communication</li><li>Transport</li><li>Reports</li><li>and more</li></ul>
+   </div>
+   <div class="ab-card reveal" data-anim="zoom">
+    <b class="ab-n"><span class="grad" data-count="4">4</span></b><p>Portals, one for each role in your school</p>
+    <ul class="ab-list"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h3M8 17h6"/></svg></i>Admin</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M8 9h8"/></svg></i>Teachers</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.600 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z"/></svg></i>Parents</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11.500V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-4.500"/></svg></i>Students</li></ul>
+   </div>
+   <div class="ab-card reveal" data-anim="zoom">
+    <b class="ab-n"><span class="grad" data-count="24" data-suffix="/7">24/7</span></b><p>Access from anywhere, on any device</p>
+    <ul class="ab-list"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></i>Phone</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M11 18h2"/></svg></i>Tablet</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></i>Computer</li></ul>
+   </div>
+   <div class="ab-card ab-one reveal" data-anim="zoom">
+    <div><b class="ab-n"><span class="grad" data-count="1">1</span></b><p>Shared record for your entire campus, always up to date</p></div>
+    <svg class="ab-link" viewBox="0 0 220 110" fill="none" aria-hidden="true"><defs><linearGradient id="abG" x1="0" x2="1"><stop stop-color="#8b4de8"/><stop offset="1" stop-color="#e06bc8"/></linearGradient></defs><g class="w"><path d="M22 18C90 18 100 55 160 55M22 55H160M22 92C90 92 100 55 160 55"/></g><g class="f"><path d="M22 18C90 18 100 55 160 55M22 55H160M22 92C90 92 100 55 160 55"/></g><g class="d"><circle cx="18" cy="18" r="9"/><circle cx="18" cy="55" r="9"/><circle cx="18" cy="92" r="9"/></g><rect x="156" y="27" width="56" height="56" rx="18" fill="url(#abG)"/><path d="m173 55 8 8 15-16" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   </div>
   </div>
  </div>
 </section>
@@ -977,5 +1015,5 @@ document.querySelectorAll('.reveal').forEach(el=>{
  else{addEventListener('load',()=>schedule(1000),{once:true});setTimeout(()=>schedule(0),3500)}
 })();
 </script>
-<script src="brochure-popup.js"></script>
+<script src="brochure-popup.js"></script><script src="side-buttons.js"></script>
 </body></html>

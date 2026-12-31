@@ -541,6 +541,6 @@ document.querySelectorAll('.doc section[id]').forEach(s=>tocSpy.observe(s));
 const io=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>{io.observe(el);el.addEventListener('transitionend',function done(e){if(e.target===el&&el.classList.contains('in')){el.classList.remove('reveal','in');el.removeAttribute('data-anim');el.removeEventListener('transitionend',done)}})});
 </script>
-<script src="brochure-popup.js"></script>
+<script src="brochure-popup.js"></script><script src="side-buttons.js"></script>
 </body>
 </html>
